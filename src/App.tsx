@@ -11,6 +11,7 @@ import { SkillsAndProcess } from './components/SkillsAndProcess';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { CaseStudyPage } from './components/CaseStudyPage';
+import { CustomCursor } from './components/CustomCursor';
 
 function parseHashSlug(): string | null {
   const hash = window.location.hash;
@@ -81,11 +82,17 @@ export default function App() {
     : null;
 
   return (
-    <div className="min-h-screen bg-[#060911] text-slate-100">
+    <div className="relative min-h-screen bg-[#070808] text-zinc-100">
+      {/* Subtle film grain overlay */}
+      <div className="film-grain pointer-events-none fixed inset-0 z-[70]" aria-hidden="true" />
+
+      {/* Custom Magnetic Ring Cursor */}
+      <CustomCursor />
+
       {/* Scroll Progress Bar */}
       <motion.div
         style={{ scaleX }}
-        className="fixed left-0 right-0 top-0 z-[60] h-[2.5px] origin-left bg-gradient-to-r from-sky-400 via-cyan-300 to-emerald-400"
+        className="fixed left-0 right-0 top-0 z-[60] h-[2.5px] origin-left bg-gradient-to-r from-[#C7FF3E] via-emerald-300 to-sky-400"
       />
 
       <Navbar
@@ -116,6 +123,7 @@ export default function App() {
               lang={lang}
               onPrimaryCta={() => navigateHome('contact')}
               onSecondaryCta={() => navigateHome('services')}
+              onQuickCategory={handleSelectServiceProjects}
             />
             <AboutSection lang={lang} />
             <ServicesSection

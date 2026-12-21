@@ -8,8 +8,8 @@
 
 @layer base {
   html {
-    background-color: #060911;
-    color: #f1f5f9;
+    background-color: #070808;
+    color: #f4f4f5;
     font-family: var(--font-sans);
   }
 
@@ -22,29 +22,54 @@
   }
 }
 
-/* Subtle engineering grid background */
+/* Subtle engineering grid */
 .bg-grid-pattern {
   background-image:
-    linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
-  background-size: 44px 44px;
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
-/* Animated ambient aurora */
+/* Fine SVG film grain overlay for editorial depth */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+}
+
+/* Kinetic infinite marquee */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Ambient orb float */
 @keyframes floatSlow {
   0%, 100% {
     transform: translate3d(0, 0, 0) scale(1);
   }
   50% {
-    transform: translate3d(18px, -16px, 0) scale(1.06);
+    transform: translate3d(16px, -14px, 0) scale(1.05);
   }
 }
 
 .animate-float-slow {
-  animation: floatSlow 10s ease-in-out infinite;
+  animation: floatSlow 11s ease-in-out infinite;
 }
 
-/* Glassmorphism & interactive spotlight card */
+/* Spotlight & 3D tilt card */
 .spotlight-card {
   --mouse-x: 50%;
   --mouse-y: 50%;
@@ -59,8 +84,8 @@
   border-radius: inherit;
   background: radial-gradient(
     420px circle at var(--mouse-x) var(--mouse-y),
-    rgba(56, 189, 248, 0.14),
-    rgba(16, 185, 129, 0.05) 35%,
+    rgba(199, 255, 62, 0.11),
+    rgba(56, 189, 248, 0.05) 38%,
     transparent 70%
   );
   opacity: 0;
@@ -73,18 +98,18 @@
   opacity: 1;
 }
 
-/* Custom dark scrollbar */
+/* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #060911;
+  background: #070808;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #27272a;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #c7ff3e;
 }
