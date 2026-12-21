@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import type { Lang, ProjectCategoryKey } from './types/portfolio';
 import { projectsData } from './data/projects';
 import { Navbar } from './components/Navbar';
@@ -23,6 +24,13 @@ export default function App() {
   const [selectedSlug, setSelectedSlug] = useState<string | null>(() => parseHashSlug());
   const [preselectedInquiryCategory, setPreselectedInquiryCategory] = useState<string>('');
 
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 26,
+    restDelta: 0.001,
+  });
+
   useEffect(() => {
     const onHashChange = () => {
       setSelectedSlug(parseHashSlug());
@@ -37,7 +45,7 @@ export default function App() {
       if (el) {
         el.scrollIntoView({ behavior: 'smooth' });
       }
-    }, 60);
+    }, 80);
   };
 
   const navigateHome = (sectionId?: string) => {
@@ -73,7 +81,13 @@ export default function App() {
     : null;
 
   return (
-    <div className="min-h-screen bg-[#080C14] text-slate-100">
+    <div className="min-h-screen bg-[#060911] text-slate-100">
+      {/* Scroll Progress Bar */}
+      <motion.div
+        style={{ scaleX }}
+        className="fixed left-0 right-0 top-0 z-[60] h-[2.5px] origin-left bg-gradient-to-r from-sky-400 via-cyan-300 to-emerald-400"
+      />
+
       <Navbar
         lang={lang}
         onToggleLang={() => setLang((prev) => (prev === 'en' ? 'vi' : 'en'))}
@@ -81,37 +95,46 @@ export default function App() {
         isCaseStudyView={Boolean(activeProject)}
       />
 
-      {activeProject ? (
-        <CaseStudyPage
-          lang={lang}
-          project={activeProject}
-          onBack={() => navigateHome('projects')}
-          onHaveSimilarProject={handleDiscussCategory}
-        />
-      ) : (
-        <main>
-          <Hero
+      <AnimatePresence mode="wait">
+        {activeProject ? (
+          <CaseStudyPage
+            key={`cs-${activeProject.slug}`}
             lang={lang}
-            onPrimaryCta={() => navigateHome('contact')}
-            onSecondaryCta={() => navigateHome('services')}
+            project={activeProject}
+            onBack={() => navigateHome('projects')}
+            onHaveSimilarProject={handleDiscussCategory}
           />
-          <AboutSection lang={lang} />
-          <ServicesSection
-            lang={lang}
-            onSelectServiceProjects={handleSelectServiceProjects}
-            onOpenProject={openCaseStudy}
-            onDiscussService={handleDiscussCategory}
-          />
-          <ProjectsSection
-            lang={lang}
-            activeFilter={activeFilter}
-            onChangeFilter={setActiveFilter}
-            onOpenCaseStudy={openCaseStudy}
-          />
-          <SkillsAndProcess lang={lang} />
-          <ContactSection lang={lang} preselectedCategory={preselectedInquiryCategory} />
-        </main>
-      )}
+        ) : (
+          <motion.main
+            key="home"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+          >
+            <Hero
+              lang={lang}
+              onPrimaryCta={() => navigateHome('contact')}
+              onSecondaryCta={() => navigateHome('services')}
+            />
+            <AboutSection lang={lang} />
+            <ServicesSection
+              lang={lang}
+              onSelectServiceProjects={handleSelectServiceProjects}
+              onOpenProject={openCaseStudy}
+              onDiscussService={handleDiscussCategory}
+            />
+            <ProjectsSection
+              lang={lang}
+              activeFilter={activeFilter}
+              onChangeFilter={setActiveFilter}
+              onOpenCaseStudy={openCaseStudy}
+            />
+            <SkillsAndProcess lang={lang} />
+            <ContactSection lang={lang} preselectedCategory={preselectedInquiryCategory} />
+          </motion.main>
+        )}
+      </AnimatePresence>
 
       <Footer lang={lang} onNavigateHome={navigateHome} />
     </div>

@@ -8,7 +8,7 @@
 
 @layer base {
   html {
-    background-color: #080c14;
+    background-color: #060911;
     color: #f1f5f9;
     font-family: var(--font-sans);
   }
@@ -25,9 +25,52 @@
 /* Subtle engineering grid background */
 .bg-grid-pattern {
   background-image:
-    linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
-  background-size: 40px 40px;
+    linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Animated ambient aurora */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -16px, 0) scale(1.06);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 10s ease-in-out infinite;
+}
+
+/* Glassmorphism & interactive spotlight card */
+.spotlight-card {
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--mouse-x) var(--mouse-y),
+    rgba(56, 189, 248, 0.14),
+    rgba(16, 185, 129, 0.05) 35%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
 }
 
 /* Custom dark scrollbar */
@@ -36,7 +79,7 @@
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #080c14;
+  background: #060911;
 }
 ::-webkit-scrollbar-thumb {
   background: #1e293b;

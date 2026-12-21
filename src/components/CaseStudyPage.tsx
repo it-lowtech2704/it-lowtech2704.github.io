@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, CheckCircle2, Clock, ExternalLink, Github, Info } from 'lucide-react';
 import type { Lang, ProjectCategoryKey, ProjectItem } from '../types/portfolio';
 import { uiText, pickText } from '../data/translations';
@@ -25,7 +26,13 @@ export function CaseStudyPage({
   const primaryCategory = project.serviceCategories[0] ?? 'custom-fullstack';
 
   return (
-    <main className="min-h-screen bg-[#080C14] pb-20 pt-8 sm:pt-12">
+    <motion.main
+      initial={{ opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -10 }}
+      transition={{ duration: 0.3 }}
+      className="min-h-screen bg-[#060911] pb-20 pt-8 sm:pt-12"
+    >
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
         <button
           type="button"
@@ -94,7 +101,7 @@ export function CaseStudyPage({
 
         {/* Real Screenshots */}
         <div className="mt-8 space-y-4">
-          <figure className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-950">
+          <figure className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 shadow-2xl">
             <img
               src={project.screenshot}
               alt={project.name}
@@ -106,7 +113,7 @@ export function CaseStudyPage({
           </figure>
 
           {project.secondaryScreenshot && (
-            <figure className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-950">
+            <figure className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 shadow-xl">
               <img
                 src={project.secondaryScreenshot}
                 alt={`${project.name} configuration`}
@@ -130,7 +137,6 @@ export function CaseStudyPage({
 
         {/* 11-Section Case Study */}
         <div className="mt-10 space-y-6">
-          {/* 1, 2, 3 */}
           <div className="grid gap-5 md:grid-cols-2">
             <div className="rounded-2xl border border-slate-800 bg-[#0D1320] p-5">
               <h2 className="font-display text-sm font-bold text-sky-400">
@@ -160,7 +166,6 @@ export function CaseStudyPage({
             </p>
           </div>
 
-          {/* 4. Main Functionality (Implemented) */}
           <div className="rounded-2xl border border-emerald-500/25 bg-[#0D1320] p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-display text-sm font-bold text-emerald-400">
@@ -181,7 +186,6 @@ export function CaseStudyPage({
             </ul>
           </div>
 
-          {/* 5, 6, 7, 8 */}
           <div className="grid gap-5 md:grid-cols-2">
             <div className="rounded-2xl border border-slate-800 bg-[#0D1320] p-5">
               <h2 className="font-display text-sm font-bold text-sky-400">
@@ -220,7 +224,6 @@ export function CaseStudyPage({
             </div>
           </div>
 
-          {/* 9. Important Technical Decisions */}
           <div className="rounded-2xl border border-slate-800 bg-[#0D1320] p-5">
             <h2 className="font-display text-sm font-bold text-sky-400">
               {pickText(uiText.caseStudy.sections[9], lang)}
@@ -235,7 +238,6 @@ export function CaseStudyPage({
             </ul>
           </div>
 
-          {/* 10. Challenges & Solutions */}
           <div className="rounded-2xl border border-slate-800 bg-[#0D1320] p-5">
             <h2 className="font-display text-sm font-bold text-sky-400">
               {pickText(uiText.caseStudy.sections[10], lang)}
@@ -263,7 +265,6 @@ export function CaseStudyPage({
             </div>
           </div>
 
-          {/* 11. Future Improvements (Proposed Scope) */}
           <div className="rounded-2xl border border-amber-500/25 bg-[#0D1320] p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-display text-sm font-bold text-amber-300">
@@ -300,13 +301,13 @@ export function CaseStudyPage({
           <button
             type="button"
             onClick={() => onHaveSimilarProject(categoryToInquiry[primaryCategory])}
-            className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-sky-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-400"
+            className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-gradient-to-r from-sky-400 to-cyan-400 px-5 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-sky-500/20 transition hover:from-sky-300 hover:to-cyan-300"
           >
             <span>{pickText(uiText.caseStudy.ctaSimilar, lang)}</span>
             <ArrowRight className="h-4 w-4" />
           </button>
         </div>
       </div>
-    </main>
+    </motion.main>
   );
 }
