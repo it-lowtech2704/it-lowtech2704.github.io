@@ -68,7 +68,11 @@ export function ContactSection({ lang, preselectedCategory }: ContactSectionProp
         }),
       });
 
-      if (res.ok) {
+      const data = await res.json().catch(() => null);
+      const isDelivered =
+        res.ok && (data?.success === true || data?.success === 'true');
+
+      if (isDelivered) {
         setStatus('success');
         setName('');
         setEmail('');
@@ -256,8 +260,9 @@ export function ContactSection({ lang, preselectedCategory }: ContactSectionProp
 
               {/* Status feedback */}
               {status === 'success' && (
-                <div className="rounded-md border border-[#D49653]/40 bg-[#D49653]/10 p-3.5 text-sm text-[#F4F2ED]">
-                  {pickText(uiText.contact.form.successMsg, lang)}
+                <div className="rounded-md border border-emerald-500/35 bg-emerald-950/25 p-3.5 flex items-start gap-2.5 text-sm text-emerald-100">
+                  <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>{pickText(uiText.contact.form.successMsg, lang)}</span>
                 </div>
               )}
               {status === 'error' && (

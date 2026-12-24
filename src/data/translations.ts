@@ -265,7 +265,7 @@ export const uiText = {
         { value: 'Technical Collaboration / Role', label: { en: 'Full-stack / Backend Role Inquiry', vi: 'Trao đổi cơ hội tuyển dụng Full-stack / Backend' } },
       ],
       budget: { en: 'Estimated Budget (Optional)', vi: 'Ngân sách dự kiến (Không bắt buộc)' },
-      budgetPh: { en: 'e.g. Under $500 / $500–$1,500 / Discuss later', vi: 'VD: Dưới 10tr / 10–30tr / Trao đổi sau' },
+      budgetPh: { en: 'e.g. $500–$1,500 / Flexible', vi: 'VD: 10–30tr / Trao đổi sau' },
       timeline: { en: 'Desired Timeline (Optional)', vi: 'Thời gian mong muốn (Không bắt buộc)' },
       timelinePh: { en: 'e.g. 2–4 weeks / Flexible', vi: 'VD: 2–4 tuần / Linh hoạt' },
       description: { en: 'Project Description *', vi: 'Mô tả yêu cầu dự án *' },
@@ -283,8 +283,8 @@ export const uiText = {
         vi: 'Biểu mẫu gửi trực tiếp qua FormSubmit.co tới chaukiet2704@gmail.com. Không gắn script theo dõi và không thu thập thông tin cá nhân thừa.',
       },
       successMsg: {
-        en: 'Inquiry sent! If this is the very first test submission, please check chaukiet2704@gmail.com if FormSubmit asks for activation, or use the Email App button as backup.',
-        vi: 'Đã gửi yêu cầu thành công tới chaukiet2704@gmail.com! Bạn cũng có thể dùng nút "Mở bằng ứng dụng Email" nếu muốn gửi trực tiếp từ hộp thư của mình.',
+        en: 'Inquiry sent. Thank you for reaching out — I have received your project brief and will reply via email soon.',
+        vi: 'Đã gửi yêu cầu thành công. Cảm ơn bạn đã liên hệ — tôi đã nhận được thông tin dự án và sẽ phản hồi qua email sớm nhất.',
       },
       errorMsg: {
         en: 'Direct form delivery could not complete (network or provider block). You can send immediately via "Open in Email App" or "Copy Brief" below.',
