@@ -23,11 +23,11 @@ export const projectsData: ProjectItem[] = [
     },
     ownershipType: 'team',
     period: '02/2026 – 12/2026',
-    screenshot: '/screenshots/capnong-dispatch.png',
-    secondaryScreenshot: '/screenshots/capnong-admin.png',
+    screenshot: '/screenshots/capnong-live.png',
+    secondaryScreenshot: '/screenshots/capnong-marketplace.png',
     screenshotCaption: {
-      en: 'Real CapNong Hub Dispatch screen from SEP490-APRP/APRP-FE (docs/screens): prioritizing urgent rescue batches for shipper allocation.',
-      vi: 'Ảnh chụp màn hình điều phối đơn hàng thực tế từ repo SEP490-APRP/APRP-FE (docs/screens): phân loại độ gấp và gán shipper.',
+      en: 'Live CapNong web storefront & daily produce rescue marketplace captured at capnong.com (hero + visual search + daily rescue catalog).',
+      vi: 'Ảnh chụp giao diện thực tế đang vận hành tại capnong.com (trang chủ, tìm kiếm bằng ảnh và danh mục giải cứu hôm nay).',
     },
     mainFeatures: [
       {
@@ -66,9 +66,10 @@ export const projectsData: ProjectItem[] = [
       { label: { en: 'Web FE (APRP-FE)', vi: 'Web FE (APRP-FE)' }, url: 'https://github.com/SEP490-APRP/APRP-FE' },
       { label: { en: 'Mobile (APRP-Mobile)', vi: 'Mobile (APRP-Mobile)' }, url: 'https://github.com/SEP490-APRP/APRP-Mobile' },
     ],
+    liveDemoUrl: 'https://capnong.com/',
     liveDemoStatusNote: {
-      en: 'Capstone deployment runs on private team infrastructure; public access is via the GitHub repositories and captured UI screens.',
-      vi: 'Môi trường deploy thuộc hạ tầng nhóm capstone; hiện công khai mã nguồn trên GitHub và ảnh màn hình thực tế.',
+      en: 'Public web storefront & marketplace is live at capnong.com; role-protected Admin, Hub Dispatch, and Shipper portals are verifiable via the linked repositories.',
+      vi: 'Giao diện cửa hàng & chợ nông sản đang chạy public tại capnong.com; các phân hệ Admin tổng, Điều phối Hub và Shipper yêu cầu tài khoản phân quyền.',
     },
     caseStudy: {
       businessProblem: {
