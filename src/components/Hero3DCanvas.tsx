@@ -1,217 +1,170 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 
+/**
+ * Architectural WebGL topological wave ground.
+ * Renders a restrained wireframe contour plane that subtly responds to pointer movement,
+ * staying calm when prefers-reduced-motion is active or WebGL is unavailable.
+ */
 export function Hero3DCanvas() {
-  const containerRef = useRef<HTMLDivElement | null>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
 
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     let renderer: THREE.WebGLRenderer | null = null;
     try {
-      renderer = new THREE.WebGLRenderer({
-        alpha: true,
-        antialias: true,
-        powerPreference: 'high-performance',
-      });
+      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
     } catch {
       return;
     }
 
-    const width = container.clientWidth || 420;
-    const height = container.clientHeight || 420;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    const width = container.clientWidth || 900;
+    const height = container.clientHeight || 640;
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     renderer.setSize(width, height);
     renderer.setClearColor(0x000000, 0);
+    container.innerHTML = '';
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
-    camera.position.z = 5.3;
+    const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
+    camera.position.set(0, 3.6, 8.2);
+    camera.lookAt(0, 0, 0);
 
-    const rootGroup = new THREE.Group();
-    scene.add(rootGroup);
+    const segX = 46;
+    const segY = 28;
+    const planeGeom = new THREE.PlaneGeometry(16, 10, segX, segY);
+    planeGeom.rotateX(-Math.PI * 0.44);
 
-    // Outer architectural wireframe icosahedron (crisp silver-white)
-    const outerGeo = new THREE.IcosahedronGeometry(1.58, 1);
-    const outerWire = new THREE.WireframeGeometry(outerGeo);
-    const outerMat = new THREE.LineBasicMaterial({
-      color: 0xffffff,
-      transparent: true,
-      opacity: 0.28,
-    });
-    const outerMesh = new THREE.LineSegments(outerWire, outerMat);
-    rootGroup.add(outerMesh);
-
-    // Inner acid-lime crystal core
-    const innerGeo = new THREE.OctahedronGeometry(0.92, 0);
-    const innerMat = new THREE.MeshBasicMaterial({
-      color: 0xc7ff3e,
-      wireframe: true,
-      transparent: true,
-      opacity: 0.78,
-    });
-    const innerMesh = new THREE.Mesh(innerGeo, innerMat);
-    rootGroup.add(innerMesh);
-
-    // Glowing inner sphere
-    const coreGeo = new THREE.SphereGeometry(0.35, 24, 24);
-    const coreMat = new THREE.MeshBasicMaterial({
-      color: 0xc7ff3e,
-      transparent: true,
-      opacity: 0.25,
-    });
-    const coreMesh = new THREE.Mesh(coreGeo, coreMat);
-    rootGroup.add(coreMesh);
-
-    // Two tilted orbital rings (acid-lime + cyan)
-    const ring1Geo = new THREE.TorusGeometry(2.05, 0.012, 12, 96);
-    const ring1Mat = new THREE.MeshBasicMaterial({
-      color: 0xc7ff3e,
-      transparent: true,
-      opacity: 0.45,
-    });
-    const ring1 = new THREE.Mesh(ring1Geo, ring1Mat);
-    ring1.rotation.x = Math.PI / 2.6;
-    ring1.rotation.y = Math.PI / 6;
-    rootGroup.add(ring1);
-
-    const ring2Geo = new THREE.TorusGeometry(2.38, 0.01, 12, 96);
-    const ring2Mat = new THREE.MeshBasicMaterial({
-      color: 0x38bdf8,
-      transparent: true,
-      opacity: 0.35,
-    });
-    const ring2 = new THREE.Mesh(ring2Geo, ring2Mat);
-    ring2.rotation.x = -Math.PI / 3;
-    ring2.rotation.z = Math.PI / 5;
-    rootGroup.add(ring2);
-
-    // Constellation points
-    const particleCount = 190;
-    const positions = new Float32Array(particleCount * 3);
-    const colors = new Float32Array(particleCount * 3);
-    const palette = [
-      new THREE.Color(0xc7ff3e),
-      new THREE.Color(0xffffff),
-      new THREE.Color(0x38bdf8),
-    ];
-
-    for (let i = 0; i < particleCount; i++) {
-      const radius = 2.1 + Math.random() * 2.3;
-      const theta = Math.random() * Math.PI * 2;
-      const phi = Math.acos(2 * Math.random() - 1);
-      positions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
-      positions[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
-      positions[i * 3 + 2] = radius * Math.cos(phi);
-
-      const c = palette[i % palette.length];
-      colors[i * 3] = c.r;
-      colors[i * 3 + 1] = c.g;
-      colors[i * 3 + 2] = c.b;
+    const posAttr = planeGeom.attributes.position as THREE.BufferAttribute;
+    const baseY = new Float32Array(posAttr.count);
+    for (let i = 0; i < posAttr.count; i++) {
+      baseY[i] = posAttr.getY(i);
     }
 
-    const particlesGeo = new THREE.BufferGeometry();
-    particlesGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    particlesGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-    const particlesMat = new THREE.PointsMaterial({
-      size: 0.045,
-      vertexColors: true,
+    const wireMat = new THREE.MeshBasicMaterial({
+      color: 0x3b3f47,
+      wireframe: true,
       transparent: true,
-      opacity: 0.85,
+      opacity: 0.34,
     });
-    const particles = new THREE.Points(particlesGeo, particlesMat);
-    rootGroup.add(particles);
+    const terrain = new THREE.Mesh(planeGeom, wireMat);
+    terrain.position.set(0.8, -0.9, 0);
+    scene.add(terrain);
 
-    let targetX = 0;
-    let targetY = 0;
-    const onPointerMove = (e: PointerEvent) => {
+    const accentGeom = new THREE.PlaneGeometry(16, 10, 24, 14);
+    accentGeom.rotateX(-Math.PI * 0.44);
+    const accentPos = accentGeom.attributes.position as THREE.BufferAttribute;
+    const accentBaseY = new Float32Array(accentPos.count);
+    for (let i = 0; i < accentPos.count; i++) {
+      accentBaseY[i] = accentPos.getY(i);
+    }
+    const accentMat = new THREE.MeshBasicMaterial({
+      color: 0xd49653,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.11,
+    });
+    const accentMesh = new THREE.Mesh(accentGeom, accentMat);
+    accentMesh.position.set(0.8, -0.88, -0.15);
+    scene.add(accentMesh);
+
+    const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
+    const handlePointerMove = (e: PointerEvent) => {
       const rect = container.getBoundingClientRect();
-      const nx = ((e.clientX - rect.left) / Math.max(rect.width, 1)) * 2 - 1;
-      const ny = ((e.clientY - rect.top) / Math.max(rect.height, 1)) * 2 - 1;
-      targetX = Math.max(-1, Math.min(1, nx)) * 0.5;
-      targetY = Math.max(-1, Math.min(1, ny)) * 0.5;
+      if (rect.width === 0 || rect.height === 0) return;
+      pointer.targetX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+      pointer.targetY = -(((e.clientY - rect.top) / rect.height - 0.5) * 2);
     };
-    window.addEventListener('pointermove', onPointerMove);
+    window.addEventListener('pointermove', handlePointerMove, { passive: true });
 
-    const ro = new ResizeObserver((entries) => {
-      const entry = entries[0];
-      if (!entry || !renderer) return;
-      const w = entry.contentRect.width;
-      const h = entry.contentRect.height;
-      if (w > 0 && h > 0) {
-        camera.aspect = w / h;
-        camera.updateProjectionMatrix();
-        renderer.setSize(w, h);
+    const deformPlane = (
+      attr: THREE.BufferAttribute,
+      origY: Float32Array,
+      t: number,
+      px: number,
+      py: number,
+    ) => {
+      for (let i = 0; i < attr.count; i++) {
+        const x = attr.getX(i);
+        const z = attr.getZ(i);
+        const wave =
+          Math.sin(x * 0.45 + t * 0.55) * 0.34 +
+          Math.cos(z * 0.55 - t * 0.42) * 0.28 +
+          Math.sin((x + z) * 0.25 + t * 0.3) * 0.18;
+        const dist = Math.hypot(x - px * 4, z + py * 3);
+        const focusLift = Math.exp(-dist * 0.35) * 0.35;
+        attr.setY(i, origY[i] + wave + focusLift);
       }
-    });
-    ro.observe(container);
+      attr.needsUpdate = true;
+    };
 
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    deformPlane(posAttr, baseY, 1.2, 0, 0);
+    deformPlane(accentPos, accentBaseY, 1.2, 0, 0);
+    renderer.render(scene, camera);
 
-    let rafId = 0;
     const clock = new THREE.Clock();
+    let frameId = 0;
+    let isVisible = true;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries[0]?.isIntersecting ?? true;
+      },
+      { threshold: 0.05 },
+    );
+    io.observe(container);
 
     const animate = () => {
-      rafId = requestAnimationFrame(animate);
+      frameId = requestAnimationFrame(animate);
+      if (reducedMotion || !isVisible || document.hidden) return;
+
       const t = clock.getElapsedTime();
+      pointer.x += (pointer.targetX - pointer.x) * 0.04;
+      pointer.y += (pointer.targetY - pointer.y) * 0.04;
 
-      if (!prefersReduced) {
-        outerMesh.rotation.y = t * 0.2;
-        outerMesh.rotation.x = Math.sin(t * 0.28) * 0.18;
-
-        innerMesh.rotation.y = -t * 0.36;
-        innerMesh.rotation.z = t * 0.24;
-
-        ring1.rotation.z = t * 0.16;
-        ring2.rotation.y = -t * 0.14;
-
-        particles.rotation.y = t * 0.055;
-        particles.rotation.x = Math.sin(t * 0.1) * 0.07;
-
-        const pulse = 1 + Math.sin(t * 2.1) * 0.05;
-        coreMesh.scale.set(pulse, pulse, pulse);
-      }
-
-      rootGroup.rotation.y += (targetX - rootGroup.rotation.y) * 0.05;
-      rootGroup.rotation.x += (-targetY - rootGroup.rotation.x) * 0.05;
+      deformPlane(posAttr, baseY, t, pointer.x, pointer.y);
+      deformPlane(accentPos, accentBaseY, t * 0.92, pointer.x, pointer.y);
+      camera.position.x = pointer.x * 0.35;
+      camera.lookAt(0.4, -0.3, 0);
 
       renderer?.render(scene, camera);
     };
-    animate();
+
+    if (!reducedMotion) {
+      animate();
+    }
+
+    const handleResize = () => {
+      if (!container || !renderer) return;
+      const w = container.clientWidth || 900;
+      const h = container.clientHeight || 640;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+      renderer.render(scene, camera);
+    };
+    window.addEventListener('resize', handleResize);
 
     return () => {
-      cancelAnimationFrame(rafId);
-      window.removeEventListener('pointermove', onPointerMove);
-      ro.disconnect();
-      outerGeo.dispose();
-      outerWire.dispose();
-      outerMat.dispose();
-      innerGeo.dispose();
-      innerMat.dispose();
-      coreGeo.dispose();
-      coreMat.dispose();
-      ring1Geo.dispose();
-      ring1Mat.dispose();
-      ring2Geo.dispose();
-      ring2Mat.dispose();
-      particlesGeo.dispose();
-      particlesMat.dispose();
+      cancelAnimationFrame(frameId);
+      io.disconnect();
+      window.removeEventListener('pointermove', handlePointerMove);
+      window.removeEventListener('resize', handleResize);
+      planeGeom.dispose();
+      wireMat.dispose();
+      accentGeom.dispose();
+      accentMat.dispose();
       renderer?.dispose();
-      if (renderer?.domElement.parentNode === container) {
-        container.removeChild(renderer.domElement);
-      }
     };
   }, []);
 
-  return (
-    <div
-      ref={containerRef}
-      aria-hidden="true"
-      className="h-full w-full min-h-[290px] cursor-grab active:cursor-grabbing"
-    />
-  );
+  return <div ref={containerRef} className="w-full h-full pointer-events-none" aria-hidden="true" />;
 }
+
+export default Hero3DCanvas;

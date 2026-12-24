@@ -6,110 +6,104 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
+:root {
+  --bg: #090a0b;
+  --surface: #111316;
+  --surface-raised: #17191d;
+  --ink: #f4f2ed;
+  --muted: #9c9ea4;
+  --accent: #d49653;
+  --border-subtle: rgba(244, 242, 237, 0.1);
+  --border-strong: rgba(244, 242, 237, 0.22);
+  --m-out-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --m-ctrl-ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
 @layer base {
   html {
-    background-color: #070808;
-    color: #f4f4f5;
+    background-color: var(--bg);
+    color: var(--ink);
     font-family: var(--font-sans);
   }
 
-  h1, h2, h3, h4 {
+  h1,
+  h2,
+  h3,
+  h4 {
     font-family: var(--font-display);
+    letter-spacing: -0.025em;
   }
 
-  code, pre, .font-mono {
+  code,
+  pre,
+  .font-mono {
     font-family: var(--font-mono);
   }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
 }
 
-/* Subtle engineering grid */
-.bg-grid-pattern {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-/* Fine SVG film grain overlay for editorial depth */
+/* Quiet analog texture at 3% opacity over dark studio ground */
 .film-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
 }
 
-/* Kinetic infinite marquee */
-@keyframes marqueeScroll {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
+/* Motion grammar helpers (taste-skill) */
+.m-zoom {
+  transition: transform 600ms var(--m-out-ease);
 }
 
-.animate-marquee {
-  display: flex;
-  width: max-content;
-  animation: marqueeScroll 34s linear infinite;
+.group:hover .m-zoom,
+.m-zoom-trigger:hover .m-zoom {
+  transform: scale(1.03);
 }
 
-.animate-marquee:hover {
-  animation-play-state: paused;
+.m-nudge .m-arrow {
+  transition: transform 200ms var(--m-ctrl-ease);
 }
 
-/* Ambient orb float */
-@keyframes floatSlow {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(16px, -14px, 0) scale(1.05);
-  }
+.m-nudge:hover .m-arrow {
+  transform: translateX(4px);
 }
 
-.animate-float-slow {
-  animation: floatSlow 11s ease-in-out infinite;
+.m-rows:hover .m-row:not(:hover) {
+  opacity: 0.52;
 }
 
-/* Spotlight & 3D tilt card */
-.spotlight-card {
-  --mouse-x: 50%;
-  --mouse-y: 50%;
+.m-row {
+  transition: opacity 220ms var(--m-ctrl-ease), border-color 220ms var(--m-ctrl-ease);
+}
+
+.m-line {
   position: relative;
-  transform-style: preserve-3d;
 }
 
-.spotlight-card::before {
+.m-line::after {
   content: "";
   position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(
-    420px circle at var(--mouse-x) var(--mouse-y),
-    rgba(199, 255, 62, 0.11),
-    rgba(56, 189, 248, 0.05) 38%,
-    transparent 70%
-  );
-  opacity: 0;
-  transition: opacity 0.25s ease;
-  pointer-events: none;
-  z-index: 1;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 240ms var(--m-out-ease);
 }
 
-.spotlight-card:hover::before {
-  opacity: 1;
+.m-line:hover::after {
+  transform: scaleX(1);
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
-}
-::-webkit-scrollbar-track {
-  background: #070808;
-}
-::-webkit-scrollbar-thumb {
-  background: #27272a;
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #c7ff3e;
+@media (prefers-reduced-motion: reduce) {
+  .m-zoom,
+  .m-nudge .m-arrow,
+  .m-row,
+  .m-line::after {
+    transition: none !important;
+    transform: none !important;
+  }
 }

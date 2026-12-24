@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
+import { AnimatePresence, MotionConfig, motion, useScroll, useSpring } from 'framer-motion';
 import type { Lang, ProjectCategoryKey } from './types/portfolio';
 import { projectsData } from './data/projects';
 import { Navbar } from './components/Navbar';
@@ -82,69 +82,71 @@ export default function App() {
     : null;
 
   return (
-    <div className="relative min-h-screen bg-[#070808] text-zinc-100">
-      {/* Subtle film grain overlay */}
-      <div className="film-grain pointer-events-none fixed inset-0 z-[70]" aria-hidden="true" />
+    <MotionConfig reducedMotion="user">
+      <div className="relative min-h-screen bg-[#090A0B] text-[#F4F2ED]">
+        {/* Quiet 3% surface grain */}
+        <div className="film-grain pointer-events-none fixed inset-0 z-[70]" aria-hidden="true" />
 
-      {/* Custom Magnetic Ring Cursor */}
-      <CustomCursor />
+        <CustomCursor />
 
-      {/* Scroll Progress Bar */}
-      <motion.div
-        style={{ scaleX }}
-        className="fixed left-0 right-0 top-0 z-[60] h-[2.5px] origin-left bg-gradient-to-r from-[#C7FF3E] via-emerald-300 to-sky-400"
-      />
+        {/* Subtle Top Scroll Progress Line */}
+        <motion.div
+          style={{ scaleX }}
+          className="fixed left-0 right-0 top-0 z-[60] h-[2px] origin-left bg-[#D49653]"
+        />
 
-      <Navbar
-        lang={lang}
-        onToggleLang={() => setLang((prev) => (prev === 'en' ? 'vi' : 'en'))}
-        onNavigateHome={navigateHome}
-        isCaseStudyView={Boolean(activeProject)}
-      />
+        <Navbar
+          lang={lang}
+          onToggleLang={() => setLang((prev) => (prev === 'en' ? 'vi' : 'en'))}
+          onNavigateHome={navigateHome}
+          isCaseStudyView={Boolean(activeProject)}
+        />
 
-      <AnimatePresence mode="wait">
-        {activeProject ? (
-          <CaseStudyPage
-            key={`cs-${activeProject.slug}`}
-            lang={lang}
-            project={activeProject}
-            onBack={() => navigateHome('projects')}
-            onHaveSimilarProject={handleDiscussCategory}
-          />
-        ) : (
-          <motion.main
-            key="home"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-          >
-            <Hero
+        <AnimatePresence mode="wait">
+          {activeProject ? (
+            <CaseStudyPage
+              key={`cs-${activeProject.slug}`}
               lang={lang}
-              onPrimaryCta={() => navigateHome('contact')}
-              onSecondaryCta={() => navigateHome('services')}
-              onQuickCategory={handleSelectServiceProjects}
+              project={activeProject}
+              onBack={() => navigateHome('projects')}
+              onHaveSimilarProject={handleDiscussCategory}
             />
-            <AboutSection lang={lang} />
-            <ServicesSection
-              lang={lang}
-              onSelectServiceProjects={handleSelectServiceProjects}
-              onOpenProject={openCaseStudy}
-              onDiscussService={handleDiscussCategory}
-            />
-            <ProjectsSection
-              lang={lang}
-              activeFilter={activeFilter}
-              onChangeFilter={setActiveFilter}
-              onOpenCaseStudy={openCaseStudy}
-            />
-            <SkillsAndProcess lang={lang} />
-            <ContactSection lang={lang} preselectedCategory={preselectedInquiryCategory} />
-          </motion.main>
-        )}
-      </AnimatePresence>
+          ) : (
+            <motion.main
+              key="home"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+            >
+              <Hero
+                lang={lang}
+                onPrimaryCta={() => navigateHome('contact')}
+                onSecondaryCta={() => navigateHome('services')}
+                onQuickCategory={handleSelectServiceProjects}
+                onOpenProject={openCaseStudy}
+              />
+              <AboutSection lang={lang} />
+              <ServicesSection
+                lang={lang}
+                onSelectServiceProjects={handleSelectServiceProjects}
+                onOpenProject={openCaseStudy}
+                onDiscussService={handleDiscussCategory}
+              />
+              <ProjectsSection
+                lang={lang}
+                activeFilter={activeFilter}
+                onChangeFilter={setActiveFilter}
+                onOpenCaseStudy={openCaseStudy}
+              />
+              <SkillsAndProcess lang={lang} />
+              <ContactSection lang={lang} preselectedCategory={preselectedInquiryCategory} />
+            </motion.main>
+          )}
+        </AnimatePresence>
 
-      <Footer lang={lang} onNavigateHome={navigateHome} />
-    </div>
+        <Footer lang={lang} onNavigateHome={navigateHome} />
+      </div>
+    </MotionConfig>
   );
 }

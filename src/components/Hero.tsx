@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, Github, Layers, Mail, Cpu, Database, Cloud } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import type { Lang, ProjectCategoryKey } from '../types/portfolio';
 import { uiText, pickText } from '../data/translations';
+import { projectsData } from '../data/projects';
 import { Hero3DCanvas } from './Hero3DCanvas';
 
 interface HeroProps {
@@ -10,282 +11,214 @@ interface HeroProps {
   onPrimaryCta: () => void;
   onSecondaryCta: () => void;
   onQuickCategory: (category: ProjectCategoryKey) => void;
+  onOpenProject?: (slug: string) => void;
 }
 
-type StackLayerId = 'frontend' | 'backend' | 'cloud';
+const EASE = [0.16, 1, 0.3, 1] as const;
 
-const stackLayers: {
-  id: StackLayerId;
-  label: string;
-  icon: typeof Cpu;
-  items: string[];
-  note: { en: string; vi: string };
-}[] = [
-  {
-    id: 'frontend',
-    label: 'Frontend & UI',
-    icon: Cpu,
-    items: ['React 19', 'TypeScript', 'Next.js 16', 'Tailwind v4', 'Three.js', 'Flutter'],
-    note: {
-      en: 'Responsive brand sites, analytics dashboards & mobile clients.',
-      vi: 'Website thương hiệu, dashboard quản trị & ứng dụng di động.',
-    },
-  },
-  {
-    id: 'backend',
-    label: 'Backend & Data',
-    icon: Database,
-    items: ['Java 17/21', 'Spring Boot', 'Spring Security', 'JPA / Hibernate', 'MySQL / SQL Server', 'WebSocket / STOMP'],
-    note: {
-      en: 'Role-scoped authorization, pessimistic locks, payments & real-time APIs.',
-      vi: 'Phân quyền đa tầng, khóa đồng thời, thanh toán & API thời gian thực.',
-    },
-  },
-  {
-    id: 'cloud',
-    label: 'Cloud & DevOps',
-    icon: Cloud,
-    items: ['AWS Serverless', 'Docker & Caddy', 'GitHub Actions', 'Railway', 'Vercel', 'Cloudflare DNS/SSL'],
-    note: {
-      en: 'Containerized pipelines, edge proxies & production cloud deploys.',
-      vi: 'Đóng gói Docker, CI/CD tự động & hạ tầng Vercel / Railway / Cloudflare.',
-    },
-  },
-];
+const FEATURED_SLUGS = ['capnong', 'pet-eye', 'hai-san-co-tien'] as const;
 
-const marqueeItems = [
-  'FULL-STACK ENGINEERING',
-  'BUSINESS WEB APPLICATIONS',
-  'WEBSITE DEVELOPMENT',
-  'CUSTOM SOFTWARE SOLUTIONS',
-  'REACT · TYPESCRIPT · NEXT.JS',
-  'JAVA SPRING BOOT · SQL',
-  'AWS SERVERLESS · DOCKER',
-  'VERCEL · RAILWAY · CLOUDFLARE',
-];
+export function Hero({
+  lang,
+  onPrimaryCta,
+  onSecondaryCta,
+  onQuickCategory,
+  onOpenProject,
+}: HeroProps) {
+  const [selectedSlug, setSelectedSlug] = useState<string>(FEATURED_SLUGS[0]);
+  const showcaseProjects = FEATURED_SLUGS.map(
+    (slug) => projectsData.find((p) => p.slug === slug) ?? projectsData[0],
+  );
+  const currentProject =
+    showcaseProjects.find((p) => p.slug === selectedSlug) ?? showcaseProjects[0];
 
-export function Hero({ lang, onPrimaryCta, onSecondaryCta, onQuickCategory }: HeroProps) {
-  const [activeLayer, setActiveLayer] = useState<StackLayerId>('frontend');
-  const currentLayer = stackLayers.find((l) => l.id === activeLayer) ?? stackLayers[0];
+  const domainItems: { key: ProjectCategoryKey; title: string; detail: string }[] = [
+    {
+      key: 'business-apps',
+      title: lang === 'en' ? 'Business Web Applications' : 'Ứng dụng Quản lý Doanh nghiệp',
+      detail:
+        lang === 'en'
+          ? 'Order dispatch, dashboards, role-based access & exports'
+          : 'Điều phối đơn hàng, dashboard, phân quyền & xuất báo cáo',
+    },
+    {
+      key: 'website-dev',
+      title: lang === 'en' ? 'Website Development' : 'Phát triển Website',
+      detail:
+        lang === 'en'
+          ? 'Responsive brand sites, showcases & inquiry conversion'
+          : 'Website thương hiệu, giới thiệu sản phẩm & thu thập khách hàng',
+    },
+    {
+      key: 'custom-fullstack',
+      title: lang === 'en' ? 'Custom Full-stack Applications' : 'Ứng dụng Full-stack Theo Yêu Cầu',
+      detail:
+        lang === 'en'
+          ? 'Bookings, wallets, real-time sockets & cloud deployment'
+          : 'Đặt dịch vụ, ví đối soát, real-time & triển khai Cloud',
+    },
+  ];
 
   return (
-    <section className="relative overflow-hidden border-b border-white/10 bg-grid-pattern">
-      {/* Subtle atmospheric glow */}
-      <div className="animate-float-slow pointer-events-none absolute -top-24 left-1/4 h-80 w-80 rounded-full bg-[#C7FF3E]/8 blur-[120px]" />
-      <div className="animate-float-slow pointer-events-none absolute bottom-10 right-1/4 h-72 w-72 rounded-full bg-sky-500/10 blur-[120px]" />
+    <section className="relative overflow-hidden border-b border-[#F4F2ED]/10 bg-[#090A0B]">
+      {/* Architectural WebGL topological ground, kept soft on the right side behind the stage */}
+      <div
+        className="pointer-events-none absolute inset-y-0 right-0 w-full lg:w-[68%] opacity-75"
+        aria-hidden="true"
+      >
+        <Hero3DCanvas />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#090A0B] via-[#090A0B]/55 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#090A0B] via-transparent to-[#090A0B]/40" />
+      </div>
 
-      <div className="relative mx-auto max-w-7xl px-4 pb-12 pt-10 sm:px-6 sm:pb-16 sm:pt-16">
-        {/* Top Editorial Telemetry Bar */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-          className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4 font-mono text-[11px] uppercase tracking-widest text-zinc-400"
-        >
-          <div className="flex items-center gap-2.5">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#C7FF3E] opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#C7FF3E]" />
-            </span>
-            <span className="text-[#C7FF3E]">
-              {lang === 'en' ? 'AVAILABLE FOR PROJECTS & ROLES // 2026' : 'SẴN SÀNG NHẬN DỰ ÁN & HỢP TÁC // 2026'}
-            </span>
-          </div>
-          <div className="text-zinc-500">
-            CGK.FOLIO // {pickText(uiText.hero.badge, lang)}
-          </div>
-        </motion.div>
-
-        <div className="grid items-center gap-10 lg:grid-cols-12">
-          {/* Left Editorial Column */}
+      <div className="relative z-10 mx-auto max-w-[1240px] px-6 sm:px-8 pt-12 pb-16 lg:pt-20 lg:pb-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Left Column: Crisp Editorial Positioning & Actions */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-7"
+            transition={{ duration: 0.75, ease: EASE }}
+            className="lg:col-span-6 space-y-6"
           >
-            {/* Interactive floating discipline pills (Four Stripes inspired) */}
-            <div className="mb-5 flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={() => onQuickCategory('business-apps')}
-                className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-zinc-950/90 px-3 py-1 font-mono text-[11px] text-zinc-200 transition hover:border-[#C7FF3E] hover:text-[#C7FF3E]"
-              >
-                <span>→ {lang === 'en' ? 'Business Web Apps' : 'Web Quản Lý'}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => onQuickCategory('website-dev')}
-                className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-zinc-950/90 px-3 py-1 font-mono text-[11px] text-zinc-200 transition hover:border-[#C7FF3E] hover:text-[#C7FF3E]"
-              >
-                <span>→ {lang === 'en' ? 'Websites' : 'Website'}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => onQuickCategory('custom-fullstack')}
-                className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-zinc-950/90 px-3 py-1 font-mono text-[11px] text-zinc-200 transition hover:border-[#C7FF3E] hover:text-[#C7FF3E]"
-              >
-                <span>→ {lang === 'en' ? 'Custom Full-stack' : 'Full-stack Tùy Biến'}</span>
-              </button>
-            </div>
+            <p className="text-sm font-medium text-[#D49653]">
+              {pickText(uiText.hero.badge, lang)}
+            </p>
 
-            <h1 className="font-display text-4xl font-extrabold uppercase tracking-tight text-white sm:text-6xl sm:leading-[1.03]">
-              {lang === 'en' ? (
-                <>
-                  I BUILD{' '}
-                  <span className="text-[#C7FF3E]">WEBSITES</span>{' '}
-                  &amp;{' '}
-                  <span className="underline decoration-[#C7FF3E]/50 decoration-4 underline-offset-8">
-                    WEB APPS
-                  </span>{' '}
-                  THAT SOLVE REAL BUSINESS PROBLEMS.
-                </>
-              ) : (
-                <>
-                  XÂY DỰNG{' '}
-                  <span className="text-[#C7FF3E]">WEBSITE</span>{' '}
-                  &amp;{' '}
-                  <span className="underline decoration-[#C7FF3E]/50 decoration-4 underline-offset-8">
-                    WEB APP
-                  </span>{' '}
-                  GIẢI QUYẾT BÀI TOÁN THỰC TẾ.
-                </>
-              )}
+            <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-[-0.03em] leading-[1.04] text-[#F4F2ED]">
+              {pickText(uiText.hero.headline, lang)}
             </h1>
 
-            <p className="mt-6 max-w-2xl text-sm leading-relaxed text-zinc-300 sm:text-base">
+            <p className="text-base sm:text-lg leading-relaxed text-[#9C9EA4] max-w-xl">
               {pickText(uiText.hero.subheadline, lang)}
             </p>
 
-            {/* Primary & Secondary CTAs */}
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
-              <motion.button
-                whileHover={{ scale: 1.02, y: -1 }}
-                whileTap={{ scale: 0.98 }}
-                type="button"
+            {/* Primary & Secondary CTAs (required verbatim wording) */}
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <button
                 onClick={onPrimaryCta}
-                className="group inline-flex items-center gap-2 rounded-full bg-[#C7FF3E] px-6 py-3.5 text-sm font-bold text-black shadow-[0_0_32px_rgba(199,255,62,0.28)] transition hover:bg-[#d7ff70]"
+                className="m-nudge inline-flex items-center gap-2 rounded-md bg-[#F4F2ED] px-5 py-3 text-sm font-semibold text-[#090A0B] transition-colors hover:bg-[#D49653] cursor-pointer"
               >
                 <span>{pickText(uiText.hero.primaryCta, lang)}</span>
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </motion.button>
+                <ArrowRight className="m-arrow h-4 w-4" />
+              </button>
 
-              <motion.button
-                whileHover={{ scale: 1.02, y: -1 }}
-                whileTap={{ scale: 0.98 }}
-                type="button"
+              <button
                 onClick={onSecondaryCta}
-                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-zinc-950/80 px-5 py-3.5 text-sm font-semibold text-white transition hover:border-[#C7FF3E]/70 hover:text-[#C7FF3E]"
+                className="inline-flex items-center gap-2 rounded-md border border-[#F4F2ED]/18 bg-[#111316] px-5 py-3 text-sm font-medium text-[#F4F2ED] transition-colors hover:border-[#F4F2ED]/40 cursor-pointer"
               >
-                <Layers className="h-4 w-4 text-[#C7FF3E]" />
                 <span>{pickText(uiText.hero.secondaryCta, lang)}</span>
-              </motion.button>
+              </button>
 
-              <motion.a
-                whileHover={{ scale: 1.02, y: -1 }}
-                whileTap={{ scale: 0.98 }}
+              <a
                 href="https://github.com/it-lowtech2704"
                 target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-zinc-950/60 px-4 py-3.5 font-mono text-xs font-medium text-zinc-300 transition hover:border-white/30 hover:text-white"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-[#9C9EA4] transition-colors hover:text-[#F4F2ED]"
               >
-                <Github className="h-4 w-4" />
-                <span>GITHUB</span>
+                <span>GitHub</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
-              </motion.a>
+              </a>
             </div>
 
-            <div className="mt-5 flex items-center gap-2 font-mono text-xs text-zinc-400">
-              <Mail className="h-3.5 w-3.5 shrink-0 text-[#C7FF3E]" />
-              <span>{pickText(uiText.hero.contactLine, lang)}</span>
-            </div>
+            <p className="pt-1 font-mono text-xs text-[#9C9EA4]">
+              {pickText(uiText.hero.contactLine, lang)}
+            </p>
           </motion.div>
 
-          {/* Right Stage: 3D WebGL Core + Interactive Capability Terminal */}
+          {/* Right Column: Live Work Stage (real shipped UI screenshots, nested radii, no floating toy pills) */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5"
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.85, delay: 0.1, ease: EASE }}
+            className="lg:col-span-6"
           >
-            <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-[#0C0D0C]/95 p-4 shadow-[0_24px_80px_rgba(0,0,0,0.85)]">
-              <div className="relative h-[265px] w-full sm:h-[295px]">
-                <Hero3DCanvas />
-                <div className="pointer-events-none absolute left-2 top-2 flex items-center gap-2 rounded-full border border-white/15 bg-black/75 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-zinc-300 backdrop-blur">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#C7FF3E]" />
-                  <span>WebGL 3D // Drag or Move Cursor</span>
-                </div>
-              </div>
-
-              {/* Interactive System Inspector */}
-              <div className="mt-2 rounded-2xl border border-white/10 bg-black/80 p-3.5">
-                <div className="flex gap-1.5 rounded-xl border border-white/10 bg-[#0A0B0A] p-1">
-                  {stackLayers.map((layer) => {
-                    const isActive = layer.id === activeLayer;
-                    const Icon = layer.icon;
+            <div className="rounded-xl border border-[#F4F2ED]/14 bg-[#111316] p-2 shadow-[0_24px_60px_rgba(0,0,0,0.65)]">
+              {/* Quiet project selector bar */}
+              <div className="flex flex-wrap items-center justify-between gap-2 px-2.5 pt-1.5 pb-2.5 border-b border-[#F4F2ED]/8">
+                <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Featured work preview">
+                  {showcaseProjects.map((proj) => {
+                    const isSelected = proj.slug === currentProject.slug;
+                    const shortTitle = proj.name.split('—')[0].trim();
                     return (
                       <button
-                        key={layer.id}
-                        type="button"
-                        onClick={() => setActiveLayer(layer.id)}
-                        className={`relative flex flex-1 items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 font-mono text-[11px] font-semibold transition ${
-                          isActive ? 'text-black' : 'text-zinc-400 hover:text-white'
+                        key={proj.slug}
+                        role="tab"
+                        aria-selected={isSelected}
+                        onClick={() => setSelectedSlug(proj.slug)}
+                        className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
+                          isSelected
+                            ? 'bg-[#F4F2ED] text-[#090A0B]'
+                            : 'text-[#9C9EA4] hover:text-[#F4F2ED]'
                         }`}
                       >
-                        {isActive && (
-                          <motion.span
-                            layoutId="hero-stack-pill"
-                            transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                            className="absolute inset-0 rounded-lg bg-[#C7FF3E]"
-                          />
-                        )}
-                        <Icon className="relative z-10 h-3.5 w-3.5" />
-                        <span className="relative z-10 hidden sm:inline">{layer.label}</span>
+                        {shortTitle}
                       </button>
                     );
                   })}
                 </div>
 
-                <motion.div
-                  key={currentLayer.id}
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.2 }}
-                  className="mt-3"
-                >
-                  <p className="text-xs text-zinc-300">
-                    {pickText(currentLayer.note, lang)}
+                <span className="font-mono text-[11px] text-[#9C9EA4]">
+                  {currentProject.period}
+                </span>
+              </div>
+
+              {/* Screenshot Surface */}
+              <div className="mt-2 overflow-hidden rounded-lg border border-[#F4F2ED]/8 bg-[#090A0B] aspect-[16/10]">
+                <img
+                  src={currentProject.screenshot}
+                  alt={currentProject.name}
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
+
+              {/* Grounded Work Caption & Direct Action */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-2.5 pt-3 pb-1.5">
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-semibold text-[#F4F2ED]">
+                    {currentProject.name}
                   </p>
-                  <div className="mt-2.5 flex flex-wrap gap-1.5">
-                    {currentLayer.items.map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded border border-white/10 bg-zinc-900/90 px-2 py-0.5 font-mono text-[10px] text-zinc-200"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </motion.div>
+                  <p className="truncate text-xs text-[#9C9EA4]">
+                    {pickText(currentProject.roleLabel, lang)}
+                  </p>
+                </div>
+
+                {onOpenProject && (
+                  <button
+                    onClick={() => onOpenProject(currentProject.slug)}
+                    className="m-nudge shrink-0 inline-flex items-center gap-1.5 text-xs font-semibold text-[#D49653] hover:text-[#F4F2ED] transition-colors cursor-pointer"
+                  >
+                    <span>{pickText(uiText.projects.viewCaseStudy, lang)}</span>
+                    <ArrowRight className="m-arrow h-3.5 w-3.5" />
+                  </button>
+                )}
               </div>
             </div>
           </motion.div>
         </div>
-      </div>
 
-      {/* Kinetic Marquee Strip (joseadrianbuctuanon.dev / Four Stripes inspired) */}
-      <div className="overflow-hidden border-t border-white/10 bg-[#0B0C0B] py-3">
-        <div className="animate-marquee items-center">
-          {[...marqueeItems, ...marqueeItems].map((item, idx) => (
-            <div key={idx} className="flex items-center">
-              <span className="px-5 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-zinc-300">
-                {item}
-              </span>
-              <span className="text-[#C7FF3E]">✦</span>
-            </div>
+        {/* Three Service Pillars Strip — calm architectural hairline divider */}
+        <div className="mt-14 pt-8 border-t border-[#F4F2ED]/10 grid grid-cols-1 md:grid-cols-3 gap-6">
+          {domainItems.map((item) => (
+            <button
+              key={item.key}
+              onClick={() => onQuickCategory(item.key)}
+              className="group text-left transition-colors cursor-pointer"
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-sm font-semibold text-[#F4F2ED] group-hover:text-[#D49653] transition-colors">
+                  {item.title}
+                </span>
+                <ArrowRight className="h-3.5 w-3.5 text-[#9C9EA4] transition-transform duration-200 group-hover:translate-x-1 group-hover:text-[#D49653]" />
+              </div>
+              <p className="mt-1 text-sm text-[#9C9EA4] leading-relaxed">
+                {item.detail}
+              </p>
+            </button>
           ))}
         </div>
       </div>
     </section>
   );
 }
+
+export default Hero;

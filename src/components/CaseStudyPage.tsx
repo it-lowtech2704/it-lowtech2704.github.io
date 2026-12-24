@@ -1,20 +1,16 @@
 import { motion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, CheckCircle2, Clock, ExternalLink, Github, Info } from 'lucide-react';
-import type { Lang, ProjectCategoryKey, ProjectItem } from '../types/portfolio';
+import { ArrowLeft, ArrowRight, CheckCircle2, Clock, ExternalLink, Github } from 'lucide-react';
+import type { Lang, ProjectItem } from '../types/portfolio';
 import { uiText, pickText } from '../data/translations';
 
 interface CaseStudyPageProps {
   lang: Lang;
   project: ProjectItem;
   onBack: () => void;
-  onHaveSimilarProject: (category: string) => void;
+  onHaveSimilarProject: (categoryName: string) => void;
 }
 
-const categoryToInquiry: Record<ProjectCategoryKey, string> = {
-  'business-apps': 'Business Web Applications',
-  'website-dev': 'Website Development',
-  'custom-fullstack': 'Custom Full-stack Applications',
-};
+const EASE = [0.16, 1, 0.3, 1] as const;
 
 export function CaseStudyPage({
   lang,
@@ -23,56 +19,71 @@ export function CaseStudyPage({
   onHaveSimilarProject,
 }: CaseStudyPageProps) {
   const cs = project.caseStudy;
-  const primaryCategory = project.serviceCategories[0] ?? 'custom-fullstack';
+  const s = uiText.caseStudy.sections;
+
+  const inquireCategory = project.serviceCategories.includes('website-dev')
+    ? 'Website Development'
+    : project.serviceCategories.includes('business-apps')
+      ? 'Business Web Applications'
+      : 'Custom Full-stack Applications';
 
   return (
-    <motion.main
-      initial={{ opacity: 0, y: 14 }}
+    <motion.article
+      initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -10 }}
-      transition={{ duration: 0.3 }}
-      className="min-h-screen bg-[#070808] pb-20 pt-8 sm:pt-12"
+      exit={{ opacity: 0, y: -8 }}
+      transition={{ duration: 0.45, ease: EASE }}
+      className="min-h-screen bg-[#090A0B] py-12 lg:py-16"
     >
-      <div className="mx-auto max-w-4xl px-4 sm:px-6">
+      <div className="mx-auto max-w-[1040px] px-6 sm:px-8">
+        {/* Back button */}
         <button
-          type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0D0E0D] px-4 py-2 font-mono text-xs font-semibold text-zinc-200 transition hover:border-[#C7FF3E]/50 hover:text-[#C7FF3E]"
+          className="inline-flex items-center gap-2 text-sm font-medium text-[#9C9EA4] transition-colors hover:text-[#F4F2ED] cursor-pointer"
         >
-          <ArrowLeft className="h-3.5 w-3.5" />
+          <ArrowLeft className="h-4 w-4" />
           <span>{pickText(uiText.caseStudy.backToProjects, lang)}</span>
         </button>
 
-        {/* Header */}
-        <div className="mt-6">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full border border-[#C7FF3E]/35 bg-[#C7FF3E]/10 px-3 py-1 font-mono text-[11px] font-semibold text-[#C7FF3E]">
+        {/* Case Study Header */}
+        <header className="mt-8 pb-8 border-b border-[#F4F2ED]/10">
+          <div className="flex flex-wrap items-center gap-3 text-xs text-[#9C9EA4]">
+            <span className="font-semibold text-[#D49653]">
               {pickText(project.categoryLabel, lang)}
             </span>
-            <span className="rounded-full border border-white/15 bg-zinc-950 px-3 py-1 font-mono text-[11px] text-zinc-300">
-              {pickText(project.roleLabel, lang)}
+            <span>·</span>
+            <span className="font-mono">{project.period}</span>
+            <span>·</span>
+            <span>
+              {project.ownershipType === 'team'
+                ? pickText(uiText.projects.ownership.team, lang)
+                : pickText(uiText.projects.ownership.personal, lang)}
             </span>
-            <span className="font-mono text-xs text-zinc-500">{project.period}</span>
           </div>
 
-          <h1 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+          <h1 className="mt-3 text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.08] text-[#F4F2ED]">
             {project.name}
           </h1>
 
-          <p className="mt-3 text-base leading-relaxed text-zinc-300">
+          <p className="mt-4 text-lg leading-relaxed text-[#9C9EA4]">
             {pickText(project.tagline, lang)}
           </p>
 
-          <div className="mt-5 flex flex-wrap items-center gap-2.5">
+          <p className="mt-3 text-sm font-medium text-[#D4D2CD]">
+            {pickText(project.roleLabel, lang)}
+          </p>
+
+          {/* Links */}
+          <div className="mt-6 flex flex-wrap items-center gap-3">
             {project.githubRepos.map((repo) => (
               <a
                 key={repo.url}
                 href={repo.url}
                 target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#0E0F0E] px-3.5 py-2 font-mono text-xs font-semibold text-zinc-200 transition hover:border-[#C7FF3E]/50 hover:text-white"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-md border border-[#F4F2ED]/15 bg-[#111316] px-3.5 py-2 text-xs font-medium text-[#F4F2ED] transition-colors hover:border-[#F4F2ED]/35"
               >
-                <Github className="h-3.5 w-3.5 text-[#C7FF3E]" />
+                <Github className="h-3.5 w-3.5 text-[#9C9EA4]" />
                 <span>{pickText(repo.label, lang)}</span>
               </a>
             ))}
@@ -81,8 +92,8 @@ export function CaseStudyPage({
               <a
                 href={project.liveDemoUrl}
                 target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#C7FF3E] px-4 py-2 font-mono text-xs font-bold text-black transition hover:bg-[#d8ff72]"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-md bg-[#F4F2ED] px-4 py-2 text-xs font-semibold text-[#090A0B] transition-colors hover:bg-[#D49653]"
               >
                 <ExternalLink className="h-3.5 w-3.5" />
                 <span>{pickText(uiText.projects.liveDemo, lang)}</span>
@@ -91,221 +102,196 @@ export function CaseStudyPage({
           </div>
 
           {project.liveDemoStatusNote && (
-            <div className="mt-3 flex items-start gap-2 rounded-xl border border-white/10 bg-[#0D0E0D] px-4 py-3 text-xs text-zinc-300">
-              <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C7FF3E]" />
-              <span>{pickText(project.liveDemoStatusNote, lang)}</span>
-            </div>
+            <p className="mt-4 text-xs text-[#9C9EA4]">
+              {pickText(project.liveDemoStatusNote, lang)}
+            </p>
           )}
-        </div>
+        </header>
 
-        {/* Real Screenshots */}
-        <div className="mt-8 space-y-4">
-          <figure className="overflow-hidden rounded-2xl border border-white/15 bg-black shadow-2xl">
+        {/* Primary Screenshot Showcase */}
+        <figure className="mt-10 rounded-xl border border-[#F4F2ED]/12 bg-[#111316] p-2.5">
+          <div className="overflow-hidden rounded-lg border border-[#F4F2ED]/8 bg-[#090A0B]">
             <img
               src={project.screenshot}
               alt={project.name}
-              className="w-full object-cover"
+              className="w-full h-auto object-cover"
             />
-            <figcaption className="border-t border-white/10 bg-[#0D0E0D] px-4 py-2.5 font-mono text-[11px] text-zinc-400">
-              {pickText(project.screenshotCaption, lang)}
-            </figcaption>
-          </figure>
+          </div>
+          <figcaption className="px-2 pt-3 pb-1 text-xs leading-relaxed text-[#9C9EA4]">
+            {pickText(project.screenshotCaption, lang)}
+          </figcaption>
+        </figure>
 
-          {project.secondaryScreenshot && (
-            <figure className="overflow-hidden rounded-2xl border border-white/15 bg-black shadow-xl">
+        {/* Secondary Screenshot if available */}
+        {project.secondaryScreenshot && (
+          <figure className="mt-6 rounded-xl border border-[#F4F2ED]/12 bg-[#111316] p-2.5">
+            <div className="overflow-hidden rounded-lg border border-[#F4F2ED]/8 bg-[#090A0B]">
               <img
                 src={project.secondaryScreenshot}
-                alt={`${project.name} configuration`}
-                className="w-full object-cover"
+                alt={`${project.name} secondary view`}
+                className="w-full h-auto object-cover"
               />
-            </figure>
-          )}
+            </div>
+          </figure>
+        )}
+
+        {/* Tech Stack */}
+        <div className="mt-8 pb-8 border-b border-[#F4F2ED]/10">
+          <p className="font-mono text-xs leading-relaxed text-[#9C9EA4]">
+            {project.techStack.join(' · ')}
+          </p>
         </div>
 
-        <div className="mt-6 flex flex-wrap gap-1.5">
-          {project.techStack.map((tech) => (
-            <span
-              key={tech}
-              className="rounded border border-white/10 bg-[#0D0E0D] px-2.5 py-1 font-mono text-xs text-zinc-300"
-            >
-              {tech}
-            </span>
-          ))}
-        </div>
+        {/* 11-Part Structured Case Study */}
+        <div className="mt-12 space-y-12">
+          <section className="space-y-2.5">
+            <h2 className="text-xl font-bold text-[#F4F2ED]">{pickText(s[1], lang)}</h2>
+            <p className="text-base leading-relaxed text-[#D4D2CD]">
+              {pickText(cs.businessProblem, lang)}
+            </p>
+          </section>
 
-        {/* 11-Section Case Study */}
-        <div className="mt-10 space-y-6">
-          <div className="grid gap-5 md:grid-cols-2">
-            <div className="rounded-2xl border border-white/10 bg-[#0D0E0D] p-5">
-              <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[#C7FF3E]">
-                {pickText(uiText.caseStudy.sections[1], lang)}
-              </h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-zinc-300">
-                {pickText(cs.businessProblem, lang)}
-              </p>
-            </div>
+          <section className="space-y-2.5">
+            <h2 className="text-xl font-bold text-[#F4F2ED]">{pickText(s[2], lang)}</h2>
+            <p className="text-base leading-relaxed text-[#D4D2CD]">
+              {pickText(cs.targetUsers, lang)}
+            </p>
+          </section>
 
-            <div className="rounded-2xl border border-white/10 bg-[#0D0E0D] p-5">
-              <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[#C7FF3E]">
-                {pickText(uiText.caseStudy.sections[2], lang)}
-              </h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-zinc-300">
-                {pickText(cs.targetUsers, lang)}
-              </p>
-            </div>
-          </div>
-
-          <div className="rounded-2xl border border-white/10 bg-[#0D0E0D] p-5">
-            <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[#C7FF3E]">
-              {pickText(uiText.caseStudy.sections[3], lang)}
-            </h2>
-            <p className="mt-2.5 text-sm leading-relaxed text-zinc-300">
+          <section className="space-y-2.5">
+            <h2 className="text-xl font-bold text-[#F4F2ED]">{pickText(s[3], lang)}</h2>
+            <p className="text-base leading-relaxed text-[#D4D2CD]">
               {pickText(cs.solutionOverview, lang)}
             </p>
-          </div>
+          </section>
 
-          <div className="rounded-2xl border border-[#C7FF3E]/25 bg-[#0D0E0D] p-5">
+          <section className="rounded-xl border border-[#F4F2ED]/12 bg-[#111316] p-6 sm:p-7 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[#C7FF3E]">
-                {pickText(uiText.caseStudy.sections[4], lang)}
-              </h2>
-              <span className="inline-flex items-center gap-1 rounded-full border border-[#C7FF3E]/30 bg-[#C7FF3E]/10 px-2.5 py-0.5 font-mono text-[11px] text-[#C7FF3E]">
-                <CheckCircle2 className="h-3 w-3" />
+              <h2 className="text-xl font-bold text-[#F4F2ED]">{pickText(s[4], lang)}</h2>
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#D49653]">
+                <CheckCircle2 className="h-3.5 w-3.5" />
                 <span>{pickText(uiText.caseStudy.implementedBadge, lang)}</span>
               </span>
             </div>
-            <ul className="mt-3 space-y-2 text-sm text-zinc-200">
+            <ul className="space-y-2.5">
               {cs.implementedFunctionality.map((item, idx) => (
-                <li key={idx} className="flex gap-2.5">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#C7FF3E]" />
+                <li key={idx} className="flex items-start gap-2.5 text-[15px] leading-relaxed text-[#D4D2CD]">
+                  <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#D49653] shrink-0" />
                   <span>{pickText(item, lang)}</span>
                 </li>
               ))}
             </ul>
-          </div>
+          </section>
 
-          <div className="grid gap-5 md:grid-cols-2">
-            <div className="rounded-2xl border border-white/10 bg-[#0D0E0D] p-5">
-              <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-sky-400">
-                {pickText(uiText.caseStudy.sections[5], lang)}
-              </h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-zinc-300">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-2">
+            <section className="border-t border-[#F4F2ED]/10 pt-5 space-y-2.5">
+              <h2 className="text-lg font-bold text-[#F4F2ED]">{pickText(s[5], lang)}</h2>
+              <p className="text-sm leading-relaxed text-[#9C9EA4]">
                 {pickText(cs.frontendImplementation, lang)}
               </p>
-            </div>
+            </section>
 
-            <div className="rounded-2xl border border-white/10 bg-[#0D0E0D] p-5">
-              <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-sky-400">
-                {pickText(uiText.caseStudy.sections[6], lang)}
-              </h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-zinc-300">
+            <section className="border-t border-[#F4F2ED]/10 pt-5 space-y-2.5">
+              <h2 className="text-lg font-bold text-[#F4F2ED]">{pickText(s[6], lang)}</h2>
+              <p className="text-sm leading-relaxed text-[#9C9EA4]">
                 {pickText(cs.backendImplementation, lang)}
               </p>
-            </div>
+            </section>
 
-            <div className="rounded-2xl border border-white/10 bg-[#0D0E0D] p-5">
-              <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-sky-400">
-                {pickText(uiText.caseStudy.sections[7], lang)}
-              </h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-zinc-300">
+            <section className="border-t border-[#F4F2ED]/10 pt-5 space-y-2.5">
+              <h2 className="text-lg font-bold text-[#F4F2ED]">{pickText(s[7], lang)}</h2>
+              <p className="text-sm leading-relaxed text-[#9C9EA4]">
                 {pickText(cs.databaseDesign, lang)}
               </p>
-            </div>
+            </section>
 
-            <div className="rounded-2xl border border-white/10 bg-[#0D0E0D] p-5">
-              <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-sky-400">
-                {pickText(uiText.caseStudy.sections[8], lang)}
-              </h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-zinc-300">
+            <section className="border-t border-[#F4F2ED]/10 pt-5 space-y-2.5">
+              <h2 className="text-lg font-bold text-[#F4F2ED]">{pickText(s[8], lang)}</h2>
+              <p className="text-sm leading-relaxed text-[#9C9EA4]">
                 {pickText(cs.architecture, lang)}
               </p>
-            </div>
+            </section>
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-[#0D0E0D] p-5">
-            <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[#C7FF3E]">
-              {pickText(uiText.caseStudy.sections[9], lang)}
-            </h2>
-            <ul className="mt-3 space-y-2 text-sm text-zinc-300">
+          <section className="space-y-3">
+            <h2 className="text-xl font-bold text-[#F4F2ED]">{pickText(s[9], lang)}</h2>
+            <ul className="space-y-2.5 border-l border-[#F4F2ED]/15 pl-4">
               {cs.technicalDecisions.map((dec, idx) => (
-                <li key={idx} className="flex gap-2.5">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C7FF3E]" />
-                  <span>{pickText(dec, lang)}</span>
+                <li key={idx} className="text-[15px] leading-relaxed text-[#D4D2CD]">
+                  {pickText(dec, lang)}
                 </li>
               ))}
             </ul>
-          </div>
+          </section>
 
-          <div className="rounded-2xl border border-white/10 bg-[#0D0E0D] p-5">
-            <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[#C7FF3E]">
-              {pickText(uiText.caseStudy.sections[10], lang)}
-            </h2>
-            <div className="mt-3 space-y-4">
+          <section className="space-y-4">
+            <h2 className="text-xl font-bold text-[#F4F2ED]">{pickText(s[10], lang)}</h2>
+            <div className="divide-y divide-[#F4F2ED]/10 border-t border-b border-[#F4F2ED]/10">
               {cs.challengesAndSolutions.map((pair, idx) => (
-                <div
-                  key={idx}
-                  className="rounded-xl border border-white/10 bg-black/70 p-4 text-sm"
-                >
-                  <div className="text-amber-300">
-                    <span className="font-mono text-xs font-bold uppercase">
-                      {pickText(uiText.caseStudy.challengeLabel, lang)}:{' '}
-                    </span>
-                    <span className="text-zinc-200">{pickText(pair.challenge, lang)}</span>
+                <div key={idx} className="py-5 grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <p className="text-xs font-semibold text-[#D49653] mb-1.5">
+                      {pickText(uiText.caseStudy.challengeLabel, lang)}
+                    </p>
+                    <p className="text-sm leading-relaxed text-[#D4D2CD]">
+                      {pickText(pair.challenge, lang)}
+                    </p>
                   </div>
-                  <div className="mt-2 text-[#C7FF3E]">
-                    <span className="font-mono text-xs font-bold uppercase">
-                      {pickText(uiText.caseStudy.solutionLabel, lang)}:{' '}
-                    </span>
-                    <span className="text-zinc-200">{pickText(pair.solution, lang)}</span>
+                  <div>
+                    <p className="text-xs font-semibold text-[#F4F2ED] mb-1.5">
+                      {pickText(uiText.caseStudy.solutionLabel, lang)}
+                    </p>
+                    <p className="text-sm leading-relaxed text-[#9C9EA4]">
+                      {pickText(pair.solution, lang)}
+                    </p>
                   </div>
                 </div>
               ))}
             </div>
-          </div>
+          </section>
 
-          <div className="rounded-2xl border border-amber-500/25 bg-[#0D0E0D] p-5">
+          <section className="rounded-xl border border-dashed border-[#F4F2ED]/18 bg-[#111316]/60 p-6 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-amber-300">
-                {pickText(uiText.caseStudy.sections[11], lang)}
-              </h2>
-              <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 font-mono text-[11px] text-amber-300">
-                <Clock className="h-3 w-3" />
+              <h2 className="text-lg font-bold text-[#F4F2ED]">{pickText(s[11], lang)}</h2>
+              <span className="inline-flex items-center gap-1.5 text-xs text-[#9C9EA4]">
+                <Clock className="h-3.5 w-3.5" />
                 <span>{pickText(uiText.caseStudy.proposedBadge, lang)}</span>
               </span>
             </div>
-            <ul className="mt-3 space-y-2 text-sm text-zinc-300">
+            <ul className="space-y-2">
               {cs.proposedFutureImprovements.map((imp, idx) => (
-                <li key={idx} className="flex gap-2.5">
-                  <span className="text-amber-300">›</span>
-                  <span>{pickText(imp, lang)}</span>
+                <li key={idx} className="text-sm leading-relaxed text-[#9C9EA4]">
+                  • {pickText(imp, lang)}
                 </li>
               ))}
             </ul>
-          </div>
+          </section>
         </div>
 
-        {/* Bottom CTA */}
-        <div className="mt-10 flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#C7FF3E]/30 bg-gradient-to-r from-[#C7FF3E]/10 via-[#0D0E0D] to-sky-500/10 p-6 sm:flex-row sm:items-center">
+        {/* Bottom Case Study CTA */}
+        <div className="mt-14 pt-8 border-t border-[#F4F2ED]/12 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h3 className="font-display text-lg font-bold text-white">
+            <h2 className="text-xl font-bold text-[#F4F2ED]">
               {pickText(uiText.caseStudy.ctaSimilar, lang)}
-            </h3>
-            <p className="mt-1 text-sm text-zinc-300">
+            </h2>
+            <p className="mt-1 text-sm text-[#9C9EA4]">
               {lang === 'en'
-                ? 'Let us discuss your requirements, architecture options, and timeline.'
-                : 'Hãy chia sẻ yêu cầu của bạn để cùng trao đổi giải pháp kỹ thuật phù hợp.'}
+                ? 'Discuss requirements for a similar business application or website.'
+                : 'Trao đổi yêu cầu cho một ứng dụng hoặc website tương tự.'}
             </p>
           </div>
+
           <button
-            type="button"
-            onClick={() => onHaveSimilarProject(categoryToInquiry[primaryCategory])}
-            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#C7FF3E] px-6 py-3 text-sm font-bold text-black shadow-lg transition hover:bg-[#d8ff72]"
+            onClick={() => onHaveSimilarProject(inquireCategory)}
+            className="m-nudge shrink-0 inline-flex items-center gap-2 rounded-md bg-[#F4F2ED] px-5 py-3 text-sm font-semibold text-[#090A0B] transition-colors hover:bg-[#D49653] cursor-pointer"
           >
             <span>{pickText(uiText.caseStudy.ctaSimilar, lang)}</span>
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRight className="m-arrow h-4 w-4" />
           </button>
         </div>
       </div>
-    </motion.main>
+    </motion.article>
   );
 }
+
+export default CaseStudyPage;

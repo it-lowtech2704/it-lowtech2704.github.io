@@ -1,91 +1,74 @@
 import { motion } from 'framer-motion';
-import { Award, ShieldCheck } from 'lucide-react';
+import { Info } from 'lucide-react';
 import type { Lang } from '../types/portfolio';
 import { uiText, pickText } from '../data/translations';
-import { TiltGlowCard } from './TiltGlowCard';
 
 interface AboutSectionProps {
   lang: Lang;
 }
 
+const EASE = [0.16, 1, 0.3, 1] as const;
+
 export function AboutSection({ lang }: AboutSectionProps) {
   return (
-    <section id="about" className="border-b border-white/10 py-16 sm:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.45 }}
-        >
-          <div className="font-mono text-xs font-semibold uppercase tracking-widest text-[#C7FF3E]">
-            {pickText(uiText.about.eyebrow, lang)}
-          </div>
-          <h2 className="mt-2 max-w-3xl font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-            {pickText(uiText.about.title, lang)}
-          </h2>
-        </motion.div>
-
-        <div className="mt-10 grid gap-8 lg:grid-cols-12">
+    <section id="about" className="border-b border-[#F4F2ED]/10 bg-[#090A0B] py-24 lg:py-28">
+      <div className="mx-auto max-w-[1240px] px-6 sm:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Editorial Biography */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45, delay: 0.08 }}
-            className="space-y-4 lg:col-span-7"
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.6, ease: EASE }}
+            className="lg:col-span-7 space-y-6"
           >
-            {uiText.about.paragraphs.map((p, i) => (
-              <p key={i} className="text-sm leading-relaxed text-zinc-300 sm:text-base">
-                {pickText(p, lang)}
-              </p>
-            ))}
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.025em] leading-[1.12] text-[#F4F2ED]">
+              {pickText(uiText.about.title, lang)}
+            </h2>
 
-            <div className="rounded-2xl border border-[#C7FF3E]/25 bg-[#C7FF3E]/5 p-4 text-xs leading-relaxed text-zinc-200 sm:text-sm">
-              <div className="mb-1 flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[#C7FF3E]">
-                <ShieldCheck className="h-4 w-4 shrink-0" />
-                <span>{lang === 'en' ? 'Scope & Attribution Clarity' : 'Minh bạch phạm vi & vai trò'}</span>
-              </div>
-              {pickText(uiText.about.distinctionNote, lang)}
+            <div className="space-y-4 text-base leading-relaxed text-[#9C9EA4]">
+              {uiText.about.paragraphs.map((p, idx) => (
+                <p key={idx}>{pickText(p, lang)}</p>
+              ))}
+            </div>
+
+            <div className="border-l-2 border-[#D49653] pl-4 py-1 flex items-start gap-3">
+              <Info className="h-4 w-4 text-[#D49653] shrink-0 mt-1" />
+              <p className="text-sm leading-relaxed text-[#9C9EA4]">
+                {pickText(uiText.about.distinctionNote, lang)}
+              </p>
             </div>
           </motion.div>
 
+          {/* Verified Background List */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45, delay: 0.16 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.6, delay: 0.08, ease: EASE }}
             className="lg:col-span-5"
           >
-            <TiltGlowCard
-              maxTilt={4}
-              className="rounded-2xl border border-white/10 bg-[#0D0E0D] p-6 shadow-2xl transition hover:border-[#C7FF3E]/40"
-            >
-              <div className="relative z-10">
-                <div className="mb-5 flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest text-[#C7FF3E]">
-                  <Award className="h-4 w-4" />
-                  <span>{pickText(uiText.about.credentialsTitle, lang)}</span>
-                </div>
+            <h3 className="text-sm font-semibold text-[#F4F2ED] pb-4 border-b border-[#F4F2ED]/12">
+              {pickText(uiText.about.credentialsTitle, lang)}
+            </h3>
 
-                <div className="space-y-4">
-                  {uiText.about.credentials.map((cred, i) => (
-                    <div
-                      key={i}
-                      className="border-l-2 border-[#C7FF3E]/40 pl-3.5 transition hover:border-[#C7FF3E]"
-                    >
-                      <div className="text-sm font-semibold text-white">
-                        {pickText(cred.title, lang)}
-                      </div>
-                      <div className="mt-0.5 font-mono text-[11px] text-zinc-400">
-                        {pickText(cred.meta, lang)}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </TiltGlowCard>
+            <ul className="divide-y divide-[#F4F2ED]/10">
+              {uiText.about.credentials.map((cred, idx) => (
+                <li key={idx} className="py-5 first:pt-5 last:pb-0">
+                  <p className="text-[15px] font-semibold text-[#F4F2ED]">
+                    {pickText(cred.title, lang)}
+                  </p>
+                  <p className="mt-1 text-sm text-[#9C9EA4]">
+                    {pickText(cred.meta, lang)}
+                  </p>
+                </li>
+              ))}
+            </ul>
           </motion.div>
         </div>
       </div>
     </section>
   );
 }
+
+export default AboutSection;

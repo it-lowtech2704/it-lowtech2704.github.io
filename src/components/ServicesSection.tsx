@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, Briefcase, Code2, Globe } from 'lucide-react';
-import type { Lang, ProjectCategoryKey, ServiceId } from '../types/portfolio';
+import { ArrowRight, Check } from 'lucide-react';
+import type { Lang, ProjectCategoryKey } from '../types/portfolio';
 import { servicesData } from '../data/services';
 import { projectsData } from '../data/projects';
 import { uiText, pickText } from '../data/translations';
@@ -10,20 +10,10 @@ interface ServicesSectionProps {
   lang: Lang;
   onSelectServiceProjects: (category: ProjectCategoryKey) => void;
   onOpenProject: (slug: string) => void;
-  onDiscussService: (categoryLabel: string) => void;
+  onDiscussService: (categoryName: string) => void;
 }
 
-const iconMap: Record<ServiceId, typeof Briefcase> = {
-  'business-apps': Briefcase,
-  'website-dev': Globe,
-  'custom-fullstack': Code2,
-};
-
-const serviceInquiryMap: Record<ServiceId, string> = {
-  'business-apps': 'Business Web Applications',
-  'website-dev': 'Website Development',
-  'custom-fullstack': 'Custom Full-stack Applications',
-};
+const EASE = [0.16, 1, 0.3, 1] as const;
 
 export function ServicesSection({
   lang,
@@ -32,140 +22,135 @@ export function ServicesSection({
   onDiscussService,
 }: ServicesSectionProps) {
   return (
-    <section id="services" className="relative border-b border-white/10 bg-[#0A0B0A] py-16 sm:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+    <section id="services" className="border-b border-[#F4F2ED]/10 bg-[#090A0B] py-24 lg:py-28">
+      <div className="mx-auto max-w-[1240px] px-6 sm:px-8">
+        {/* Section Header (no eyebrow badge) */}
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.45 }}
+          transition={{ duration: 0.6, ease: EASE }}
+          className="max-w-2xl"
         >
-          <div className="font-mono text-xs font-semibold uppercase tracking-widest text-[#C7FF3E]">
-            {pickText(uiText.services.eyebrow, lang)}
-          </div>
-          <h2 className="mt-2 max-w-3xl font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.025em] leading-[1.12] text-[#F4F2ED]">
             {pickText(uiText.services.title, lang)}
           </h2>
-          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400 sm:text-base">
+          <p className="mt-4 text-base leading-relaxed text-[#9C9EA4]">
             {pickText(uiText.services.subtitle, lang)}
           </p>
         </motion.div>
 
-        <div className="mt-10 grid gap-6 lg:grid-cols-3">
-          {servicesData.map((service, index) => {
-            const Icon = iconMap[service.id];
+        {/* Three Service Cards */}
+        <div className="mt-14 grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {servicesData.map((service, idx) => {
             const relatedProjects = projectsData.filter((p) =>
-              service.relatedProjectSlugs.includes(p.slug)
+              service.relatedProjectSlugs.includes(p.slug),
             );
+            const inquireCategoryValue =
+              service.id === 'business-apps'
+                ? 'Business Web Applications'
+                : service.id === 'website-dev'
+                  ? 'Website Development'
+                  : 'Custom Full-stack Applications';
 
             return (
               <motion.div
                 key={service.id}
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.12 }}
-                transition={{ duration: 0.45, delay: index * 0.08 }}
+                transition={{ duration: 0.6, delay: idx * 0.06, ease: EASE }}
                 className="flex"
               >
-                <TiltGlowCard
-                  maxTilt={5}
-                  className="flex w-full flex-col justify-between rounded-2xl border border-white/10 bg-[#0E0F0E] p-6 shadow-2xl transition hover:border-[#C7FF3E]/50"
-                >
-                  <div className="relative z-10">
-                    <div className="flex items-center justify-between">
-                      <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#C7FF3E]/35 bg-[#C7FF3E]/10 text-[#C7FF3E]">
-                        <Icon className="h-5 w-5" />
-                      </span>
-                      <span className="font-display text-3xl font-extrabold text-white/10">
-                        {service.code}
-                      </span>
+                <TiltGlowCard className="flex w-full flex-col justify-between p-7">
+                  <div className="space-y-6">
+                    <div>
+                      <h3 className="text-xl font-bold text-[#F4F2ED]">
+                        {pickText(service.name, lang)}
+                      </h3>
+                      <p className="mt-2.5 text-[15px] leading-relaxed text-[#9C9EA4]">
+                        {pickText(service.shortDescription, lang)}
+                      </p>
                     </div>
 
-                    <h3 className="mt-5 font-display text-xl font-bold text-white">
-                      {pickText(service.name, lang)}
-                    </h3>
-
-                    <p className="mt-2 text-sm leading-relaxed text-zinc-300">
-                      {pickText(service.shortDescription, lang)}
-                    </p>
-
-                    <div className="mt-5 border-t border-white/10 pt-4">
-                      <div className="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#C7FF3E]">
+                    {/* Business Problems */}
+                    <div className="pt-4 border-t border-[#F4F2ED]/8">
+                      <h4 className="text-xs font-semibold text-[#F4F2ED] mb-2.5">
                         {pickText(uiText.services.labels.problems, lang)}
-                      </div>
-                      <ul className="mt-2.5 space-y-1.5 text-xs leading-relaxed text-zinc-300">
-                        {service.businessProblems.map((prob, idx) => (
-                          <li key={idx} className="flex gap-2">
-                            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400/80" />
+                      </h4>
+                      <ul className="space-y-2">
+                        {service.businessProblems.map((prob, i) => (
+                          <li
+                            key={i}
+                            className="flex items-start gap-2.5 text-sm leading-relaxed text-[#9C9EA4]"
+                          >
+                            <span className="mt-2 h-1 w-1 rounded-full bg-[#D49653] shrink-0" />
                             <span>{pickText(prob, lang)}</span>
                           </li>
                         ))}
                       </ul>
                     </div>
 
-                    <div className="mt-5">
-                      <div className="font-mono text-[10px] font-semibold uppercase tracking-widest text-sky-400">
+                    {/* Use Cases */}
+                    <div className="pt-4 border-t border-[#F4F2ED]/8">
+                      <h4 className="text-xs font-semibold text-[#F4F2ED] mb-2.5">
                         {pickText(uiText.services.labels.useCases, lang)}
-                      </div>
-                      <ul className="mt-2 space-y-1 text-xs text-zinc-300">
-                        {service.useCases.map((uc, idx) => (
-                          <li key={idx} className="flex gap-2">
-                            <span className="text-[#C7FF3E]">›</span>
+                      </h4>
+                      <ul className="space-y-2">
+                        {service.useCases.map((uc, i) => (
+                          <li
+                            key={i}
+                            className="flex items-start gap-2.5 text-sm leading-relaxed text-[#D4D2CD]"
+                          >
+                            <Check className="h-4 w-4 text-[#D49653] shrink-0 mt-0.5" />
                             <span>{pickText(uc, lang)}</span>
                           </li>
                         ))}
                       </ul>
                     </div>
 
-                    <div className="mt-5">
-                      <div className="font-mono text-[10px] font-semibold uppercase tracking-widest text-zinc-500">
+                    {/* Technologies (plain separated mono tokens, zero pill clutter) */}
+                    <div className="pt-4 border-t border-[#F4F2ED]/8">
+                      <h4 className="text-xs font-semibold text-[#F4F2ED] mb-2">
                         {pickText(uiText.services.labels.tech, lang)}
-                      </div>
-                      <div className="mt-2 flex flex-wrap gap-1.5">
-                        {service.technologies.map((tech) => (
-                          <span
-                            key={tech}
-                            className="rounded border border-white/10 bg-zinc-950 px-2 py-0.5 font-mono text-[10px] text-zinc-300"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
+                      </h4>
+                      <p className="font-mono text-xs leading-relaxed text-[#9C9EA4]">
+                        {service.technologies.join(' · ')}
+                      </p>
                     </div>
 
-                    <div className="mt-5">
-                      <div className="font-mono text-[10px] font-semibold uppercase tracking-widest text-zinc-500">
+                    {/* Related Projects */}
+                    <div className="pt-4 border-t border-[#F4F2ED]/8">
+                      <h4 className="text-xs font-semibold text-[#F4F2ED] mb-2.5">
                         {pickText(uiText.services.labels.related, lang)}
-                      </div>
-                      <div className="mt-2 flex flex-wrap gap-2">
+                      </h4>
+                      <div className="flex flex-wrap gap-2">
                         {relatedProjects.map((proj) => (
                           <button
                             key={proj.slug}
-                            type="button"
                             onClick={() => onOpenProject(proj.slug)}
-                            className="inline-flex items-center gap-1 rounded-full border border-[#C7FF3E]/35 bg-[#C7FF3E]/10 px-2.5 py-1 font-mono text-[11px] font-medium text-[#C7FF3E] transition hover:bg-[#C7FF3E]/20"
+                            className="inline-flex items-center gap-1 rounded-md border border-[#F4F2ED]/14 bg-[#090A0B] px-2.5 py-1 text-xs font-medium text-[#F4F2ED] transition-colors hover:border-[#D49653] hover:text-[#D49653] cursor-pointer"
                           >
-                            <span>{proj.name.split(' — ')[0]}</span>
-                            <ArrowUpRight className="h-3 w-3" />
+                            <span>{proj.name.split('—')[0].trim()}</span>
                           </button>
                         ))}
                       </div>
                     </div>
                   </div>
 
-                  <div className="relative z-10 mt-6 flex flex-col gap-2 border-t border-white/10 pt-4 sm:flex-row">
+                  {/* Card Footer CTAs */}
+                  <div className="mt-7 pt-5 border-t border-[#F4F2ED]/10 flex flex-col gap-2.5">
                     <button
-                      type="button"
                       onClick={() => onSelectServiceProjects(service.id)}
-                      className="group/btn inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#C7FF3E] px-4 py-2.5 font-mono text-xs font-bold text-black transition hover:bg-[#d8ff72]"
+                      className="m-nudge flex w-full items-center justify-between rounded-md bg-[#F4F2ED] px-4 py-2.5 text-sm font-semibold text-[#090A0B] transition-colors hover:bg-[#D49653] cursor-pointer"
                     >
-                      <span>{pickText(service.ctaLabel, lang)}</span>
-                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover/btn:translate-x-0.5" />
+                      <span>{pickText(uiText.services.labels.exploreBtn, lang)}</span>
+                      <ArrowRight className="m-arrow h-4 w-4" />
                     </button>
+
                     <button
-                      type="button"
-                      onClick={() => onDiscussService(serviceInquiryMap[service.id])}
-                      className="inline-flex items-center justify-center rounded-full border border-white/15 px-4 py-2.5 font-mono text-xs font-semibold text-zinc-200 transition hover:border-[#C7FF3E]/60 hover:text-white"
+                      onClick={() => onDiscussService(inquireCategoryValue)}
+                      className="flex w-full items-center justify-center rounded-md border border-[#F4F2ED]/15 bg-transparent px-4 py-2 text-xs font-medium text-[#9C9EA4] transition-colors hover:border-[#F4F2ED]/35 hover:text-[#F4F2ED] cursor-pointer"
                     >
                       {pickText(uiText.services.labels.inquireBtn, lang)}
                     </button>
@@ -179,3 +164,5 @@ export function ServicesSection({
     </section>
   );
 }
+
+export default ServicesSection;
