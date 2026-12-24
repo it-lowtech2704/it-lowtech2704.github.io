@@ -120,9 +120,15 @@ export function Hero({
               </a>
             </div>
 
-            <p className="pt-1 font-mono text-xs text-[#9C9EA4]">
-              {pickText(uiText.hero.contactLine, lang)}
-            </p>
+            <div className="pt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs text-[#9C9EA4]">
+              <span className="whitespace-nowrap">chaukiet2704@gmail.com</span>
+              <span aria-hidden="true">·</span>
+              <span className="whitespace-nowrap">+84 836 769 459</span>
+              <span aria-hidden="true">·</span>
+              <span className="whitespace-nowrap">
+                {lang === 'en' ? 'Ho Chi Minh City, Vietnam' : 'TP. Hồ Chí Minh'}
+              </span>
+            </div>
           </motion.div>
 
           {/* Right Column: Live Work Stage (real shipped UI screenshots, nested radii, no floating toy pills) */}

@@ -136,7 +136,6 @@ export function ProjectsSection({
                       <img
                         src={project.screenshot}
                         alt={project.name}
-                        loading="lazy"
                         className="m-zoom h-full w-full object-cover object-top"
                       />
                     </button>
