@@ -19,8 +19,8 @@ export const uiText = {
       vi: 'Tôi xây dựng website và ứng dụng web giải quyết các bài toán vận hành thực tế.',
     },
     subheadline: {
-      en: "I'm Châu Gia Kiệt — a Full-stack Developer in Ho Chi Minh City (FPT University SE & AWS FCJ OJT alumni). I design and build business management systems, product showcase websites, and custom multi-role web platforms using React, TypeScript, Next.js, Java Spring Boot, and Cloud infrastructure.",
-      vi: 'Tôi là Châu Gia Kiệt — Full-stack Developer tại TP. Hồ Chí Minh (Kỹ thuật Phần mềm ĐH FPT & cựu thực tập sinh AWS FCJ OJT). Tôi thiết kế và phát triển hệ thống quản lý vận hành, website giới thiệu sản phẩm và ứng dụng web đa vai trò với React, TypeScript, Next.js, Java Spring Boot và Cloud.',
+      en: "I'm Châu Gia Kiệt — a Full-stack Developer in Ho Chi Minh City. I design and build business management systems, product showcase websites, and custom multi-role web platforms using React, TypeScript, Next.js, Java Spring Boot, and Cloud infrastructure.",
+      vi: 'Tôi là Châu Gia Kiệt — Full-stack Developer tại TP. Hồ Chí Minh. Tôi thiết kế và phát triển hệ thống quản lý vận hành, website giới thiệu sản phẩm và ứng dụng web đa vai trò với React, TypeScript, Next.js, Java Spring Boot và Cloud.',
     },
     primaryCta: {
       en: "Let's Build Something Together",
