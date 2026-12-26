@@ -180,15 +180,15 @@ export const uiText = {
     groups: [
       {
         title: { en: 'Frontend & Web UI', vi: 'Frontend & Giao diện Web' },
-        items: ['React 19', 'TypeScript', 'Next.js 16', 'JavaScript (ES2022+)', 'Tailwind CSS v4', 'Vite', 'TanStack Query', 'Zustand', 'React Hook Form + Zod', 'Three.js', 'Recharts / ApexCharts', 'React Native (Expo)', 'Flutter'],
+        items: ['React', 'TypeScript', 'Next.js', 'JavaScript', 'Tailwind CSS', 'Vite', 'TanStack Query', 'Zustand', 'React Hook Form + Zod', 'Three.js', 'Recharts / ApexCharts', 'React Native (Expo)', 'Flutter'],
       },
       {
         title: { en: 'Backend, APIs & Real-time', vi: 'Backend, API & Thời gian thực' },
-        items: ['Java (17 / 21)', 'Spring Boot 3.5 / 4', 'Spring Security (JWT)', 'Spring Data JPA / Hibernate', 'RESTful APIs', 'WebSocket / STOMP', 'Node.js / Express', 'Socket.io', 'AWS Lambda (Python)', 'PayOS & SePay Webhooks'],
+        items: ['Java', 'Spring Boot', 'Spring Security (JWT)', 'Spring Data JPA / Hibernate', 'RESTful APIs', 'WebSocket / STOMP', 'Node.js / Express', 'Socket.io', 'AWS Lambda (Python)', 'PayOS & SePay Webhooks'],
       },
       {
         title: { en: 'Databases & Migrations', vi: 'Cơ sở dữ liệu' },
-        items: ['MySQL 8.0', 'Microsoft SQL Server', 'Amazon DynamoDB (GSI)', 'Supabase (PostgreSQL)', 'Flyway Migrations', 'JPQL & Pessimistic Locking'],
+        items: ['MySQL', 'Microsoft SQL Server', 'Amazon DynamoDB (GSI)', 'Supabase (PostgreSQL)', 'Flyway Migrations', 'JPQL & Pessimistic Locking'],
       },
       {
         title: { en: 'Cloud, AI & Deployment', vi: 'Cloud, AI & Triển khai' },

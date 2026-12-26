@@ -48,12 +48,12 @@ export const projectsData: ProjectItem[] = [
       },
     ],
     techStack: [
-      'Java 21',
-      'Spring Boot 3.5',
+      'Java',
+      'Spring Boot',
       'Spring Security',
       'JPA / Hibernate',
-      'MySQL 8.0 / SQL Server',
-      'React 19',
+      'MySQL / SQL Server',
+      'React',
       'TypeScript',
       'React Native (Expo)',
       'Google Cloud Vision',
@@ -117,20 +117,20 @@ export const projectsData: ProjectItem[] = [
         },
       ],
       frontendImplementation: {
-        en: 'Built with React 19, TypeScript, Vite, Tailwind CSS v4, TanStack Query, Zustand, React Hook Form + Zod, and STOMP/SockJS. Implemented Hub/Campaign admin views, shop product/combo/mystery-box flows, image-search modal, farmer onboarding tour, and TypeScript build fixes; mobile screens built in Expo Router + NativeWind.',
-        vi: 'Phát triển với React 19, TypeScript, Vite, Tailwind CSS v4, TanStack Query, Zustand, React Hook Form + Zod và STOMP/SockJS. Trực tiếp xây dựng các màn hình Admin Hub/Campaign, Shop Portal, modal tìm kiếm ảnh, onboarding tour và các màn hình ví/khiếu nại/chat trên React Native Expo.',
+        en: 'Built with React, TypeScript, Vite, Tailwind CSS, TanStack Query, Zustand, React Hook Form + Zod, and STOMP/SockJS. Implemented Hub/Campaign admin views, shop product/combo/mystery-box flows, image-search modal, farmer onboarding tour, and TypeScript build fixes; mobile screens built in Expo Router + NativeWind.',
+        vi: 'Phát triển với React, TypeScript, Vite, Tailwind CSS, TanStack Query, Zustand, React Hook Form + Zod và STOMP/SockJS. Trực tiếp xây dựng các màn hình Admin Hub/Campaign, Shop Portal, modal tìm kiếm ảnh, onboarding tour và các màn hình ví/khiếu nại/chat trên React Native Expo.',
       },
       backendImplementation: {
-        en: 'Built on Java 21 and Spring Boot 3.5. Implemented HandlerInterceptor allow-list scoping, DB-backed status verification on every admin request, Google Cloud Vision image search + Sliding Window Log rate limiter (10 req/min/IP), Gemini integration, and modularized campaign/hub services.',
-        vi: 'Xây dựng trên Java 21 và Spring Boot 3.5. Triển khai HandlerInterceptor allow-list cho sub-admin, kiểm tra trạng thái ACTIVE trực tiếp từ DB, tìm kiếm ảnh bằng Google Cloud Vision kèm Sliding Window Log rate limiter (10 req/phút/IP), tích hợp Gemini AI và tách nhỏ service layer.',
+        en: 'Built on Java and Spring Boot. Implemented HandlerInterceptor allow-list scoping, DB-backed status verification on every admin request, Google Cloud Vision image search + Sliding Window Log rate limiter (10 req/min/IP), Gemini integration, and modularized campaign/hub services.',
+        vi: 'Xây dựng trên Java và Spring Boot. Triển khai HandlerInterceptor allow-list cho sub-admin, kiểm tra trạng thái ACTIVE trực tiếp từ DB, tìm kiếm ảnh bằng Google Cloud Vision kèm Sliding Window Log rate limiter (10 req/phút/IP), tích hợp Gemini AI và tách nhỏ service layer.',
       },
       databaseDesign: {
-        en: 'Relational schema managed with Spring Data JPA / Hibernate (MySQL 8.0 in production Docker Compose; SQL Server supported in team configs), modeling users, roles, managed hubs/campaigns, products, combos, mystery boxes, carts, orders, wallets, and moderation results.',
-        vi: 'Cơ sở dữ liệu quan hệ với Spring Data JPA / Hibernate (MySQL 8.0 trong docker-compose.prod.yml), quản lý thực thể người dùng, phân quyền Hub/Campaign, sản phẩm, combo, mystery box, giỏ hàng, đơn hàng, ví và kết quả kiểm duyệt ảnh.',
+        en: 'Relational schema managed with Spring Data JPA / Hibernate (MySQL in production Docker Compose; SQL Server supported in team configs), modeling users, roles, managed hubs/campaigns, products, combos, mystery boxes, carts, orders, wallets, and moderation results.',
+        vi: 'Cơ sở dữ liệu quan hệ với Spring Data JPA / Hibernate (MySQL trong docker-compose.prod.yml), quản lý thực thể người dùng, phân quyền Hub/Campaign, sản phẩm, combo, mystery box, giỏ hàng, đơn hàng, ví và kết quả kiểm duyệt ảnh.',
       },
       architecture: {
-        en: '3-tier architecture: React SPA & Expo Mobile clients communicate over HTTPS/WSS through Cloudflare DNS/SSL and Caddy reverse proxy to a containerized Spring Boot backend + MySQL 8.0 database deployed via GitHub Actions.',
-        vi: 'Kiến trúc 3 tầng: React Web & Expo Mobile kết nối qua Cloudflare DNS/SSL và Caddy reverse proxy tới backend Spring Boot đóng gói Docker + MySQL 8.0, tự động deploy qua GitHub Actions.',
+        en: '3-tier architecture: React SPA & Expo Mobile clients communicate over HTTPS/WSS through Cloudflare DNS/SSL and Caddy reverse proxy to a containerized Spring Boot backend + MySQL database deployed via GitHub Actions.',
+        vi: 'Kiến trúc 3 tầng: React Web & Expo Mobile kết nối qua Cloudflare DNS/SSL và Caddy reverse proxy tới backend Spring Boot đóng gói Docker + MySQL, tự động deploy qua GitHub Actions.',
       },
       technicalDecisions: [
         {
@@ -216,11 +216,11 @@ export const projectsData: ProjectItem[] = [
       },
     ],
     techStack: [
-      'Java 21',
-      'Spring Boot 3.5',
+      'Java',
+      'Spring Boot',
       'JPA / Hibernate',
       'PayOS',
-      'React 19',
+      'React',
       'TypeScript',
       'ApexCharts / Recharts',
       'XLSX Export',
@@ -280,12 +280,12 @@ export const projectsData: ProjectItem[] = [
         },
       ],
       frontendImplementation: {
-        en: 'Built AdminDashboard and AdminTransactions in React 19 + TypeScript (deployed on Vercel with vercel.json SPA routing), using ApexCharts/Recharts for financial visualization and SheetJS (XLSX) for formatted Excel export.',
-        vi: 'Phát triển trang AdminDashboard và AdminTransactions bằng React 19 + TypeScript (deploy trên Vercel), dùng ApexCharts/Recharts vẽ biểu đồ doanh thu và thư viện XLSX xuất file Excel đối soát.',
+        en: 'Built AdminDashboard and AdminTransactions in React + TypeScript (deployed on Vercel with vercel.json SPA routing), using ApexCharts/Recharts for financial visualization and SheetJS (XLSX) for formatted Excel export.',
+        vi: 'Phát triển trang AdminDashboard và AdminTransactions bằng React + TypeScript (deploy trên Vercel), dùng ApexCharts/Recharts vẽ biểu đồ doanh thu và thư viện XLSX xuất file Excel đối soát.',
       },
       backendImplementation: {
-        en: 'Developed TransactionController, TransactionServiceImpl, WalletServiceImpl, AdminController, and Voucher management in Java 21 / Spring Boot 3.5 with timezone handling and transactional date adjustments.',
-        vi: 'Xây dựng TransactionController, TransactionServiceImpl, WalletServiceImpl, AdminController và module Voucher trên Java 21 / Spring Boot 3.5, xử lý chuẩn hóa múi giờ và cập nhật ngày giao dịch trong @Transactional.',
+        en: 'Developed TransactionController, TransactionServiceImpl, WalletServiceImpl, AdminController, and Voucher management in Java / Spring Boot with timezone handling and transactional date adjustments.',
+        vi: 'Xây dựng TransactionController, TransactionServiceImpl, WalletServiceImpl, AdminController và module Voucher trên Java / Spring Boot, xử lý chuẩn hóa múi giờ và cập nhật ngày giao dịch trong @Transactional.',
       },
       databaseDesign: {
         en: 'JPA/Hibernate relational entities linking Users, Shops, Bookings, Transactions (PayOS order codes & payment methods), ShopWallets, WithdrawalRequests, and Vouchers.',
@@ -365,9 +365,9 @@ export const projectsData: ProjectItem[] = [
       },
     ],
     techStack: [
-      'React 19',
-      'Vite 8',
-      'Tailwind CSS v4',
+      'React',
+      'Vite',
+      'Tailwind CSS',
       'Three.js',
       'Lucide React',
       'Oxlint',
@@ -419,8 +419,8 @@ export const projectsData: ProjectItem[] = [
         },
       ],
       frontendImplementation: {
-        en: 'Built as a lightweight React 19 + Vite 8 + Tailwind CSS v4 SPA with clean component separation (`Navbar`, `SeafoodCatalog`, `ProductModal`, `ContactModal`, `MobileStickyBar`) and linted with Oxlint.',
-        vi: 'Xây dựng bằng React 19 + Vite 8 + Tailwind CSS v4 với cấu trúc component tách biệt rõ ràng và kiểm tra chất lượng mã bằng Oxlint.',
+        en: 'Built as a lightweight React + Vite + Tailwind CSS SPA with clean component separation (`Navbar`, `SeafoodCatalog`, `ProductModal`, `ContactModal`, `MobileStickyBar`) and linted with Oxlint.',
+        vi: 'Xây dựng bằng React + Vite + Tailwind CSS với cấu trúc component tách biệt rõ ràng và kiểm tra chất lượng mã bằng Oxlint.',
       },
       backendImplementation: {
         en: 'Client-side static web application (no custom backend server needed). Inquiries hand off directly to Phone, Zalo, and Facebook contact channels.',
@@ -463,10 +463,10 @@ export const projectsData: ProjectItem[] = [
     name: 'Palma Organics (MYPHAM) — Brand Showcase',
     tagline: {
       en: 'Modern Next.js product landing page highlighting natural coconut hair-care formulations.',
-      vi: 'Landing page thương hiệu mỹ phẩm thiên nhiên xây dựng bằng Next.js 16 & TypeScript.',
+      vi: 'Landing page thương hiệu mỹ phẩm thiên nhiên xây dựng bằng Next.js & TypeScript.',
     },
     shortDescription: {
-      en: 'A clean, editorial brand and product showcase website for Palma Organics built with Next.js App Router and Tailwind CSS v4.',
+      en: 'A clean, editorial brand and product showcase website for Palma Organics built with Next.js App Router and Tailwind CSS.',
       vi: 'Website giới thiệu thương hiệu và dòng sản phẩm chăm sóc tóc thiên nhiên Palma Organics trên nền tảng Next.js App Router.',
     },
     categoryLabel: {
@@ -500,10 +500,10 @@ export const projectsData: ProjectItem[] = [
       },
     ],
     techStack: [
-      'Next.js 16',
-      'React 19',
+      'Next.js',
+      'React',
       'TypeScript',
-      'Tailwind CSS v4',
+      'Tailwind CSS',
       'Lucide React',
       'ESLint',
       'Vercel',
@@ -542,8 +542,8 @@ export const projectsData: ProjectItem[] = [
         },
       ],
       frontendImplementation: {
-        en: 'Developed using Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, and Lucide icons, organized cleanly under `src/components/palma/` and `src/components/shared/`.',
-        vi: 'Phát triển với Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4 và Lucide icons, tổ chức module rõ ràng theo `palma/` và `shared/`.',
+        en: 'Developed using Next.js (App Router), React, TypeScript, Tailwind CSS, and Lucide icons, organized cleanly under `src/components/palma/` and `src/components/shared/`.',
+        vi: 'Phát triển với Next.js (App Router), React, TypeScript, Tailwind CSS và Lucide icons, tổ chức module rõ ràng theo `palma/` và `shared/`.',
       },
       backendImplementation: {
         en: 'Static marketing storefront (no custom backend server required for the current showcase scope).',
@@ -623,15 +623,15 @@ export const projectsData: ProjectItem[] = [
       },
     ],
     techStack: [
-      'Java 17',
-      'Spring Boot 4',
+      'Java',
+      'Spring Boot',
       'Spring Security (JWT)',
       'Flyway',
       'MySQL',
       'Spring AI',
-      'React 19',
+      'React',
       'Vite',
-      'Tailwind CSS v4',
+      'Tailwind CSS',
       'Recharts',
       'Docker',
       'Railway & Vercel',
@@ -655,8 +655,8 @@ export const projectsData: ProjectItem[] = [
         vi: 'Người xem phim/đánh giá và Quản trị viên quản lý kho phim, người dùng, thanh toán và biểu đồ thống kê.',
       },
       solutionOverview: {
-        en: 'A Spring Boot 4 + React 19 full-stack application with stateless JWT auth, Flyway-versioned MySQL schema, SePay QR payment integration, and separate Railway (BE) + Vercel (FE) hosting.',
-        vi: 'Ứng dụng full-stack Spring Boot 4 + React 19 sử dụng JWT stateless, Flyway quản lý schema MySQL, tích hợp thanh toán QR SePay và tách hạ tầng Railway (BE) + Vercel (FE).',
+        en: 'A Spring Boot + React full-stack application with stateless JWT auth, Flyway-versioned MySQL schema, SePay QR payment integration, and separate Railway (BE) + Vercel (FE) hosting.',
+        vi: 'Ứng dụng full-stack Spring Boot + React sử dụng JWT stateless, Flyway quản lý schema MySQL, tích hợp thanh toán QR SePay và tách hạ tầng Railway (BE) + Vercel (FE).',
       },
       implementedFunctionality: [
         {
@@ -673,7 +673,7 @@ export const projectsData: ProjectItem[] = [
         },
         {
           en: 'Multi-stage Eclipse Temurin 17 Alpine Dockerfile + dynamic Vercel subdomain CORS rules',
-          vi: 'Multi-stage Dockerfile Java 17 Alpine + cấu hình CORS động cho domain Vercel',
+          vi: 'Multi-stage Dockerfile Java Alpine + cấu hình CORS động cho domain Vercel',
         },
       ],
       proposedFutureImprovements: [
@@ -687,12 +687,12 @@ export const projectsData: ProjectItem[] = [
         },
       ],
       frontendImplementation: {
-        en: 'Built with React 19, Vite 8, Tailwind CSS v4, Axios, React Router v7, and Recharts; resolved admin header/chart issues and deployed with `vercel.json` SPA rewrites.',
-        vi: 'Xây dựng với React 19, Vite 8, Tailwind CSS v4, Axios, React Router v7 và Recharts; xử lý lỗi header/chart admin và triển khai lên Vercel kèm `vercel.json`.',
+        en: 'Built with React, Vite, Tailwind CSS, Axios, React Router, and Recharts; resolved admin header/chart issues and deployed with `vercel.json` SPA rewrites.',
+        vi: 'Xây dựng với React, Vite, Tailwind CSS, Axios, React Router và Recharts; xử lý lỗi header/chart admin và triển khai lên Vercel kèm `vercel.json`.',
       },
       backendImplementation: {
-        en: 'Java 17 + Spring Boot 4 backend implementing JWT security filters, AES/BCrypt handling fixes, MapStruct mapping, payment search endpoints, and Railway deployment optimization.',
-        vi: 'Backend Java 17 + Spring Boot 4 cấu hình JWT security filter, sửa lỗi mã hóa đăng nhập, MapStruct mapper, tìm kiếm giao dịch thanh toán và cấu hình deploy Railway.',
+        en: 'Java + Spring Boot backend implementing JWT security filters, AES/BCrypt handling fixes, MapStruct mapping, payment search endpoints, and Railway deployment optimization.',
+        vi: 'Backend Java + Spring Boot cấu hình JWT security filter, sửa lỗi mã hóa đăng nhập, MapStruct mapper, tìm kiếm giao dịch thanh toán và cấu hình deploy Railway.',
       },
       databaseDesign: {
         en: 'MySQL database with `ddl-auto: validate` enforced against 9 Flyway migration scripts (`V1` through `V9`), ensuring schema consistency between local and Railway environments.',

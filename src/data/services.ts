@@ -95,10 +95,10 @@ export const servicesData: ServiceItem[] = [
       },
     ],
     technologies: [
-      'React 19',
-      'Next.js 16',
+      'React',
+      'Next.js',
       'TypeScript',
-      'Tailwind CSS v4',
+      'Tailwind CSS',
       'Vite',
       'Three.js',
       'Vercel & Cloudflare',
